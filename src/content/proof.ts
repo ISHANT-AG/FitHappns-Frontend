@@ -40,6 +40,8 @@ export type Transformation = {
   note: string;
   before: Photo;
   after: Photo;
+  /** Further real photos from the client, shown in the same row after "After". */
+  extra?: (Photo & { label: string })[];
 };
 
 const img = (file: string, width: number, height: number): Photo => ({
@@ -48,8 +50,25 @@ const img = (file: string, width: number, height: number): Photo => ({
   height,
 });
 
-/** Order follows the outcome cards: 01 busy professional, 03 metabolic health, 04 strength. */
+/** Ratnakar leads at the owner's request; the rest follow the outcome-card order (01, 03, 03). */
 export const transformations: Transformation[] = [
+  {
+    id: "ratnakar",
+    num: "04",
+    name: "Kumar Ratnakar",
+    role: "Working actor, Mumbai",
+    outcome: "Strength and aesthetics",
+    result: "A stronger physique",
+    headline: "Fitness sometimes means gaining weight.",
+    metrics: [
+      { label: "Weight", value: "68 → 72 kg" },
+      { label: "Duration", value: "16 weeks" },
+    ],
+    note: "Weight gain alone does not establish how much muscle was gained.",
+    before: img("ratnakar-full-before.jpg", 676, 1968),
+    after: img("ratnakar-full-after.jpg", 746, 2000),
+    extra: [{ ...img("ratnakar-progress.jpg", 960, 1280), label: "Progress" }],
+  },
   {
     id: "animesh",
     num: "01",
@@ -102,21 +121,5 @@ export const transformations: Transformation[] = [
     note: "Client-reported values. HbA1c may be affected by medication and medical care.",
     before: img("manish-before.jpg", 313, 278),
     after: img("manish-after.jpg", 323, 280),
-  },
-  {
-    id: "ratnakar",
-    num: "04",
-    name: "Kumar Ratnakar",
-    role: "Working actor, Mumbai",
-    outcome: "Strength and aesthetics",
-    result: "A stronger physique",
-    headline: "Fitness sometimes means gaining weight.",
-    metrics: [
-      { label: "Weight", value: "68 → 72 kg" },
-      { label: "Duration", value: "16 weeks" },
-    ],
-    note: "Weight gain alone does not establish how much muscle was gained.",
-    before: img("ratnakar-before.jpg", 133, 362),
-    after: img("ratnakar-after.jpg", 131, 362),
   },
 ];

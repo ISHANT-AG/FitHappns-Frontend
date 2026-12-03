@@ -167,3 +167,5 @@ Source: `Workshop_Outcome_First_Developer_Brief.pdf` (8 pages) and the owner's `
 - Confirmed session date/time, joining link, reminder settings; support contact, privacy and terms.
 - Attendance and downstream qualified-call tracking need a backend.
 - Note: the deck's coach slide says 400+ clients; the brief says 600+. The page uses 600+ per the brief. Confirm.
+
+**Ratnakar update:** Kumar Ratnakar now leads the transformations section (owner request). His before/after photos were replaced with sharper versions split from the owner's new side-by-side image, and a third owner-supplied gym photo is shown labelled "Progress". Its date is unknown; confirm it before launch.

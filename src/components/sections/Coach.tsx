@@ -27,7 +27,7 @@ function PhotoRow({ photos, className = "" }: { photos: CoachPhoto[]; className?
         <figure
           key={p.src}
           className={`relative min-w-0 overflow-hidden rounded-[var(--radius-md)] ${p.plate ? "bg-surface-sunk" : "bg-black"}`}
-          style={{ flex: `${p.width / p.height} 1 0%` }}
+          style={{ flex: `${(p.width / p.height) * 100} 1 0%` }}
         >
           <Image
             src={p.src}
