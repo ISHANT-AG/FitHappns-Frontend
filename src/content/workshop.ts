@@ -32,27 +32,48 @@ export const workshop = {
    */
   previousSession: { date: "2026-11-29", time: "11:00" } satisfies WorkshopSession,
 
-  /** Hero supporting line (developer handover PDF, section 01). */
-  promise:
-    "In this live workshop, discover how to pursue sustainable fat loss, better health markers and a stronger, more confident body — even when life is busy.",
-
-  /** Section 04 "Leave with a clearer way forward." (handover PDF, verbatim). */
-  learnIntro:
-    "Understand the principles that drive meaningful fitness progress, why familiar approaches can be hard to sustain, and how to create a strategy that works with your life.",
-  lessons: [
-    { title: "Time", body: "Learn how to fit food and movement into a demanding day without making fitness a second job." },
-    { title: "Food", body: "Understand energy balance, food portions and how familiar Indian meals can fit into your goals." },
-    { title: "Consistency", body: "Discover practical ways to respond to setbacks, travel, social commitments and changing routines." },
-    { title: "Individual needs", body: "Understand why starting point, age, health and preferences matter when setting goals." },
-    { title: "Knowing vs doing", body: "Learn why information alone is not enough, and how planning and feedback can help you act consistently." },
-    { title: "Health markers", body: "Understand the role of nutrition and activity in metabolic health, alongside appropriate medical care." },
-    { title: "Next steps", body: "See how a personalised coaching system works and decide what support is appropriate for you." },
+  /** Hero copy (Workshop Outcome-First brief, p.1, verbatim). */
+  heroLines: [
+    "The body you’ve always wanted.",
+    "The health you’ve been missing.",
+    "The confidence you’ve been waiting for.",
   ],
+  heroSub: "Without giving up your favourite foods, your career or the life you’ve worked so hard to build.",
+  supportingLine: "Your transformation starts here. Join the live FitHappns workshop with Kshitij Roy.",
+  /** Used for metadata / structured data. */
+  promise:
+    "Your transformation starts here. Join the live FitHappns workshop with Kshitij Roy: the body, health and confidence you want, without giving up your favourite foods, your career or your life.",
+
+  /** Section 04 mechanism (brief p.4). This is the coaching approach, not workshop content. */
+  mechanismTitle: "Your life doesn’t need to fit into a fitness plan.",
+  mechanismBody:
+    "Your fitness plan needs to fit into your life. Personalised nutrition, training and support that adapt to your work, family, food preferences and goals.",
+  mechanismSteps: [
+    "Assess your starting point",
+    "Personalise familiar foods",
+    "Train around your schedule",
+    "Review progress weekly",
+    "Adapt when life changes",
+    "Build skills for lasting maintenance",
+  ],
+
+  /** Founder video script (brief pp.4–5). Opening line shown on the video thumbnail. */
+  videoOpening:
+    "Imagine being lighter, stronger and more confident a few months from now. Imagine your clothes fitting better, your energy returning and your health moving in the right direction.",
+
+  /** Core offer (brief p.5, verbatim). */
+  offerTitle: "Your next chapter begins here.",
+  offerBody:
+    "Join Kshitij Roy for a live FitHappns workshop focused on the four transformations you’ve seen. Bring your goals and questions. Leave with a clearer next step toward the body and health you want.",
+
+  /** Coaching commitment (brief p.6). No guarantee is published until terms are approved. */
+  commitment:
+    "We personalise your strategy, review your progress and adapt when circumstances change.",
 
   /** What registration includes. Only items confirmed on the live site; no recording, certificate or consultation. */
   includes: [
     "Access to the confirmed live workshop session",
-    "The educational content described on this page",
+    "A clearer next step toward the body and health you want",
     "Live Q&A with Kshitij",
   ],
 

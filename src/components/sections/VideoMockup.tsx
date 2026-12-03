@@ -13,7 +13,8 @@ import { EASE_OUT } from "@/components/motion";
  * No video file exists yet. Replace this component's inner frame with a
  * 16:9 click-to-play <video> (poster + captions, no autoplay audio) once the
  * approved video is delivered, and fire video_start / video_complete then.
- * The opening line below is the first sentence of the approved script.
+ * Brief (pp.4–5): 60–90 s, captions, 16:9 thumbnail, click-to-play, lazy-loaded,
+ * ending with a workshop invitation. The opening line below is the script's first line.
  */
 export function VideoMockup({
   tone = "dark",
@@ -58,8 +59,8 @@ export function VideoMockup({
         </button>
 
         <div className="absolute inset-x-4 bottom-4 sm:inset-x-6 sm:bottom-5">
-          <p className="hidden max-w-md text-base font-semibold leading-snug text-white sm:block sm:text-lg">
-            &ldquo;What if getting fit didn&rsquo;t require you to rearrange your entire life?&rdquo;
+          <p className="hidden max-w-lg text-[0.95rem] font-semibold leading-snug text-white sm:block lg:text-base">
+            &ldquo;{workshop.videoOpening.split(". ")[0]}.&rdquo;
           </p>
           <div aria-hidden="true" className="mt-3 flex items-center gap-3 text-xs text-white/80">
             <span className="h-1 flex-1 overflow-hidden rounded-full bg-white/25">
@@ -97,7 +98,7 @@ export function VideoMockup({
       </div>
       {showCaption ? (
       <p className={`mt-3 text-sm ${tone === "dark" ? "text-ink-inverse-muted" : "text-ink-muted"}`}>
-        A short invitation from {coach.name} about {workshop.name}: what you&rsquo;ll learn and who it&rsquo;s for.
+        A short invitation from {coach.name} to the live FitHappns workshop (60–90 seconds, with captions).
       </p>
       ) : null}
     </div>

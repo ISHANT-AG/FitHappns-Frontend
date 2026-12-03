@@ -118,3 +118,25 @@ export const Play = (p: SVGProps<SVGSVGElement>) => (
     <path d="M8 5.5v13a1 1 0 0 0 1.5.86l11-6.5a1 1 0 0 0 0-1.72l-11-6.5A1 1 0 0 0 8 5.5Z" />
   </svg>
 );
+/* Restrained step icons for the six-step coaching approach */
+export const Target = (p: SVGProps<SVGSVGElement>) => (
+  <Base {...p}>
+    <circle cx="12" cy="12" r="9" />
+    <circle cx="12" cy="12" r="5" />
+    <circle cx="12" cy="12" r="1" />
+  </Base>
+);
+export const Refresh = (p: SVGProps<SVGSVGElement>) => (
+  <Base {...p}>
+    <path d="M20 11a8 8 0 0 0-14.3-4.9L4 8" />
+    <path d="M4 4v4h4" />
+    <path d="M4 13a8 8 0 0 0 14.3 4.9L20 16" />
+    <path d="M20 20v-4h-4" />
+  </Base>
+);
+export const Shield = (p: SVGProps<SVGSVGElement>) => (
+  <Base {...p}>
+    <path d="M12 3 5 6v5c0 4.5 3 8.3 7 10 4-1.7 7-5.5 7-10V6Z" />
+    <path d="m9 12 2 2 4-4" />
+  </Base>
+);

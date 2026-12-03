@@ -8,7 +8,7 @@ export const site = {
   origin: "https://www.fithappns.com",
   canonicalPath: "/ggl",
   description:
-    "A live online workshop with Kshitij Roy on sustainable fat loss, better health markers and a stronger body, even when life is busy. 8 years of coaching, 600+ clients coached worldwide.",
+    "The body you’ve always wanted, the health you’ve been missing and the confidence you’ve been waiting for. Join the live FitHappns workshop with Kshitij Roy. 8 years of coaching, 600+ clients coached worldwide.",
   ogImage: "https://r2cdn.clapingo.com/fitness/heroImg.webp",
   copyrightYear: 2026,
   healthNote:
@@ -27,6 +27,8 @@ export const coach = {
   credentials: ["INFS certification", "Former FITTR coach (2017–2021)", "Former FITMAG editor"],
   summary:
     "8 years of coaching experience. More than 600 clients coached across the globe.",
+  /** Hero credibility strip (brief p.1, verbatim). */
+  credibility: ["8 years of coaching experience", "600+ clients coached worldwide"],
   background:
     "Kshitij has seen how difficult it can be to make fitness work around a demanding career, family, travel and everyday life. His focus is the principles that actually drive fat loss, strength and sustainable fitness, applied to the time and food you already have.",
   /** Coach's own words, from his Fit Professional workshop deck ("My own starting point"). */
@@ -34,10 +36,4 @@ export const coach = {
     "I was sitting in those meetings, too. Deadlines. Sitting. Late dinners. A calendar that belonged to everyone else.",
 } as const;
 
-export const navItems = [
-  { href: "#outcomes", label: "Outcomes" },
-  { href: "#results", label: "Results" },
-  { href: "#learn", label: "What you’ll learn" },
-  { href: "#coach", label: "Your coach" },
-  { href: "#faqs", label: "FAQs" },
-] as const;
+/** The brief asks for a simple brand header with one conversion goal, so there is no section navigation. */

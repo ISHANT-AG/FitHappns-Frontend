@@ -50,8 +50,8 @@ export function StickyCta() {
 
   const meta =
     schedule.state === "scheduled"
-      ? `${schedule.shortDate} · ${schedule.timeLabel}`
-      : `Free · ${workshop.durationMinutes} min · Date TBA`;
+      ? `Free live workshop · ${schedule.shortDate} · ${schedule.timeLabel}`
+      : `Free live workshop · ${workshop.durationMinutes} min · Date to be announced`;
 
   return (
     <AnimatePresence>
@@ -66,13 +66,10 @@ export function StickyCta() {
         >
           <div
             ref={barRef}
-            className="on-dark flex items-center justify-between gap-3 border-t border-line-dark bg-surface-dark px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] text-ink-inverse"
+            className="on-dark border-t border-line-dark bg-surface-dark px-4 pt-2.5 pb-[max(0.75rem,env(safe-area-inset-bottom))] text-ink-inverse"
           >
-            <div className="min-w-0 leading-tight">
-              <p className="truncate font-display text-lg font-bold uppercase tracking-wide">{workshop.name}</p>
-              <p className="truncate text-sm text-ink-inverse-muted">{meta}</p>
-            </div>
-            <RegisterButton location="sticky-mobile" variant="primary-on-dark" size="sm" labelKind="short" className="shrink-0" />
+            <p className="mb-2 truncate text-center text-xs text-ink-inverse-muted">{meta}</p>
+            <RegisterButton location="sticky-mobile" variant="primary-on-dark" size="md" fullWidth />
           </div>
         </motion.div>
       ) : null}

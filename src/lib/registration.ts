@@ -13,23 +13,23 @@
 export const THANK_YOU_PATH = "/thankyou";
 const THANK_YOU_ORIGIN_KEY = "fithappns:thankyou-from";
 
-/** Optional single-select (handover PDF, section 08). */
-export const GOAL_OPTIONS = [
-  "Weight loss",
-  "Sustainable fat loss",
-  "Health markers",
-  "Strength / aesthetics",
-] as const;
-
+/**
+ * Short form (Workshop Outcome-First brief, p.7): name, email OR mobile,
+ * session choice and consent. No goal or health questions are asked.
+ */
 export type RegistrationValues = {
   name: string;
   email: string;
   phone: string;
-  goal: string;
-  marketingOptIn: boolean;
+  /** Session id, or NEXT_SESSION when no date is confirmed yet. */
+  session: string;
+  consent: boolean;
 };
 
-export type FieldErrors = Partial<Record<"name" | "email" | "phone", string>>;
+export const NEXT_SESSION = "next-available";
+
+export type FieldName = "name" | "contact" | "email" | "phone" | "session" | "consent";
+export type FieldErrors = Partial<Record<FieldName, string>>;
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const PHONE_CHARS_RE = /^[0-9+() .-]{8,18}$/;
@@ -37,13 +37,14 @@ const PHONE_CHARS_RE = /^[0-9+() .-]{8,18}$/;
 export function validate(values: RegistrationValues): FieldErrors {
   const errors: FieldErrors = {};
   if (values.name.trim().length < 2) errors.name = "Enter your full name (at least 2 characters).";
-  if (!values.email.trim()) errors.email = "Enter your email address.";
-  else if (!EMAIL_RE.test(values.email.trim()))
-    errors.email = "Enter an email address like name@example.com.";
-  const digits = values.phone.replace(/\D/g, "");
-  if (!values.phone.trim()) errors.phone = "Enter your mobile number.";
-  else if (!PHONE_CHARS_RE.test(values.phone.trim()) || digits.length < 10)
+  const email = values.email.trim();
+  const phone = values.phone.trim();
+  if (!email && !phone) errors.contact = "Enter an email address or a mobile number so we can send your joining details.";
+  if (email && !EMAIL_RE.test(email)) errors.email = "Enter an email address like name@example.com.";
+  if (phone && (!PHONE_CHARS_RE.test(phone) || phone.replace(/\D/g, "").length < 10))
     errors.phone = "Enter a valid mobile number, e.g. 98765 43210 or +91 98765 43210.";
+  if (!values.session) errors.session = "Choose a session.";
+  if (!values.consent) errors.consent = "Please agree so we can send your confirmation, joining link and reminders.";
   return errors;
 }
 

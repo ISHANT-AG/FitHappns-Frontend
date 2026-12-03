@@ -12,7 +12,7 @@ import { Faq } from "@/components/sections/Faq";
 import { FinalCta } from "@/components/sections/FinalCta";
 import { Footer } from "@/components/sections/Footer";
 import { Hero } from "@/components/sections/Hero";
-import { Learn } from "@/components/sections/Learn";
+import { Mechanism } from "@/components/sections/Mechanism";
 import { Outcomes } from "@/components/sections/Outcomes";
 import { Results } from "@/components/sections/Results";
 import { Workshop } from "@/components/sections/Workshop";
@@ -30,14 +30,14 @@ export const metadata: Metadata = {
     type: "website",
     url: site.canonicalPath,
     siteName: site.brand,
-    title: `${site.brand}: Lose the weight. Reclaim your health. Build a stronger you.`,
+    title: `${site.brand}: The body you’ve always wanted. The health you’ve been missing.`,
     description: site.description,
     images: [{ url: site.ogImage, alt: `${coach.name}, coach and founder of FitHappns` }],
     locale: "en_IN",
   },
   twitter: {
     card: "summary_large_image",
-    title: `${site.brand}: Lose the weight. Reclaim your health. Build a stronger you.`,
+    title: `${site.brand}: The body you’ve always wanted. The health you’ve been missing.`,
     description: site.description,
     images: [site.ogImage],
   },
@@ -98,11 +98,12 @@ export default async function GglPage() {
           </a>
           <Header />
           <main id="main" tabIndex={-1} className="outline-none">
-            {/* Section order fixed by the Dec 2026 developer handover; do not rearrange without approval. */}
+            {/* Order fixed by the Workshop Outcome-First brief (p.8): dream outcomes → matched evidence →
+                process → founder/video → value → reassurance → action. Do not rearrange without approval. */}
             <Hero schedule={schedule} />
             <Outcomes />
             <Results />
-            <Learn />
+            <Mechanism />
             <Coach />
             <Workshop schedule={schedule} />
             <Bonuses />

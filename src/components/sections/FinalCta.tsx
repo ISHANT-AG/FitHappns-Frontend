@@ -1,38 +1,41 @@
-import { site } from "@/content/site";
 import { workshop } from "@/content/workshop";
-import { Calendar, Clock, Live, Ticket } from "@/components/icons";
+import { Calendar, Chat, Clock, Live, Ticket } from "@/components/icons";
 import { Reveal } from "@/components/motion";
 import { RegisterButton } from "@/components/registration/RegisterButton";
 import type { Schedule } from "@/lib/schedule";
 
-/** Section 07 final CTA (handover PDF). Repeats the confirmed event facts beside the button; no urgency devices. */
+/** Section 07 final CTA (Workshop Outcome-First brief, p.7). Repeats the confirmed event facts beside the button; no countdowns or scarcity. */
 export function FinalCta({ schedule }: { schedule: Schedule }) {
   const facts = [
     {
       icon: <Calendar className="size-5" />,
       term: "Date & time",
-      value: schedule.state === "scheduled" ? `${schedule.longDate}, ${schedule.timeLabel}` : "Next session to be announced",
+      value: schedule.state === "scheduled" ? `${schedule.longDate}, ${schedule.timeLabel}` : "To be announced (IST)",
     },
     { icon: <Clock className="size-5" />, term: "Duration", value: `${workshop.durationMinutes} minutes` },
     { icon: <Live className="size-5" />, term: "Format", value: workshop.format },
     { icon: <Ticket className="size-5" />, term: "Fee", value: "Free" },
+    { icon: <Chat className="size-5" />, term: "Q&A", value: "Live" },
   ];
 
   return (
-    <section aria-labelledby="final-title" className="on-dark relative overflow-hidden bg-surface-accent text-ink-inverse">
+    <section aria-labelledby="final-title" className="on-dark relative overflow-hidden bg-surface-dark text-ink-inverse">
       <div className="container-page grid gap-10 py-16 md:py-24 lg:grid-cols-[1.2fr_0.8fr] lg:items-center lg:gap-16">
         <Reveal>
-          <p className="eyebrow text-ink-inverse">{site.brandLine}</p>
-          <h2 id="final-title" className="display mt-3 text-[2.6rem] text-balance sm:text-6xl lg:text-[4.5rem]">
-            Your fitness journey can have a <em className="serif-accent">better beginning.</em>
+          <div aria-hidden="true" className="h-1.5 w-16 bg-accent-on-dark" />
+          <h2 id="final-title" className="display mt-6 text-[2.25rem] text-balance sm:text-[3.5rem] lg:text-[4rem]">
+            Imagine where you could be <em className="serif-accent text-accent-on-dark">six months from today.</em>
           </h2>
-          <p className="mt-6 max-w-xl text-xl leading-relaxed">
-            Understand what works, what gets in the way and what your next step could look like.
+          <p className="mt-6 max-w-xl text-xl leading-relaxed text-ink-inverse-muted">
+            A healthier body. More strength. Better-fitting clothes. Greater confidence. A life in which fitness no
+            longer means constantly starting over.
           </p>
-          <p className="mt-4 font-display text-2xl font-bold tracking-[-0.02em]">Make this your last first day.</p>
+          <p className="mt-6 font-display text-[1.75rem] font-bold tracking-[-0.02em] text-accent-on-dark sm:text-[2.25rem]">
+            Make this your last first day.
+          </p>
         </Reveal>
 
-        <Reveal delay={0.1} className="rounded-[var(--radius-lg)] bg-surface-dark p-6 sm:p-8">
+        <Reveal delay={0.1} className="rounded-[var(--radius-lg)] bg-surface-dark-raised p-6 ring-1 ring-line-dark sm:p-8">
           <p className="font-display text-2xl font-bold tracking-[-0.02em]">
             {workshop.name}, with {workshop.coachName}
           </p>

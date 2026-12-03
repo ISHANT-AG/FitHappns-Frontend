@@ -2,48 +2,46 @@ import { workshop } from "@/content/workshop";
 import type { Schedule } from "@/lib/schedule";
 
 /**
- * FAQ set from the developer handover PDF (section 07). Event answers come from
- * the schedule record; nothing unconfirmed (platform name, recording, handout)
- * is promised.
+ * FAQ set required by the Workshop Outcome-First brief (p.7): who, format,
+ * length, fee, equipment, personalised coaching, medical conditions.
+ * Event answers come from the schedule record; nothing unconfirmed (platform
+ * name, recording, handout) is promised. The medical-care disclaimer is shown
+ * separately beside the FAQs.
  */
 export function getFaqs(schedule: Schedule) {
   const when =
     schedule.state === "scheduled"
-      ? `${schedule.longDate} at ${schedule.timeLabel}`
-      : "The next date and time (IST) will be announced once confirmed";
+      ? `The next session is on ${schedule.longDate} at ${schedule.timeLabel}.`
+      : "The next date and time (IST) will be announced once confirmed.";
 
   return [
     {
       q: "Who is this for?",
-      a: "Adults interested in fat loss, weight maintenance, better health habits or strength and physique.",
+      a: "Adults who want to lose weight, stop regaining it, improve health markers such as blood sugar and cholesterol, or get stronger and fitter, especially if work and family leave little spare time.",
     },
     {
-      q: "Do I need fitness experience?",
-      a: "No. The session is designed to explain the fundamentals in simple language.",
+      q: "What is the format?",
+      a: `A live online workshop with Kshitij Roy, followed by live Q&A. Bring your goals and questions. ${when} Joining details are shared after you register.`,
     },
     {
-      q: "Do I need to stop eating Indian food?",
-      a: "No. The workshop discusses practical nutrition using familiar foods.",
+      q: "How long is it?",
+      a: `About ${workshop.durationMinutes} minutes, including Q&A.`,
     },
     {
-      q: "Can I attend if I have diabetes or high cholesterol?",
-      a: "You can learn general lifestyle principles. The session does not diagnose, prescribe or replace medical advice.",
-    },
-    {
-      q: "How long is it and where is it hosted?",
-      a: `It is a ${workshop.durationMinutes}-minute live online workshop. ${when}. Joining details are shared after you register.`,
-    },
-    {
-      q: "Is it free or paid?",
+      q: "What is the fee?",
       a: "The workshop is free to attend.",
     },
     {
-      q: "Will I get a recording or handout?",
-      a: "No recording or handout is promised at this stage. If materials are confirmed for your session, the details will be shared with registered attendees.",
+      q: "Do I need equipment?",
+      a: "No. You only need a phone or computer with an internet connection to join the live session.",
     },
     {
-      q: "Will I be asked to buy coaching?",
-      a: workshop.coachingDisclosure,
+      q: "Is personalised coaching included?",
+      a: `No. The workshop does not include individual diet plans or ongoing coaching. ${workshop.coachingDisclosure}`,
+    },
+    {
+      q: "Can I attend with a medical condition?",
+      a: "Yes, you can attend and learn general lifestyle principles. The workshop does not diagnose, prescribe or replace medical advice. If you have diabetes, high cholesterol or another condition, speak to your doctor before changing your diet, training or medication.",
     },
   ];
 }

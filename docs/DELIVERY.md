@@ -137,3 +137,33 @@ Removed from the page (not in the PDF's order; files kept): "If this sounds like
 - **No backend for now** (owner instruction). `src/app/api/*` and `src/lib/attribution.ts` were removed. The registration form validates, shows loading and success, then opens `/thankyou`, but sends nothing and stores nothing. Both the success state and `/thankyou` say "Preview only". Backend items in the lists above stay open for later.
 - **Hero** now shows the invitation **video mockup** with a coach card under it.
 - **Coach section** now shows Kshitij's portrait.
+
+---
+
+## Update: Workshop Outcome-First developer brief (Dec 2026)
+
+Source: `Workshop_Outcome_First_Developer_Brief.pdf` (8 pages) and the owner's `transform.pptx`.
+
+**Implemented**
+- Page order per brief p.8: header + hero → four dream outcomes → matched client cases → six-step mechanism → founder video + coach → workshop details + optional coaching preview → Lifestyle Library → commitment / FAQ → final CTA → footer. The "What you'll learn" curriculum section was removed (brief forbids curriculum above the evidence).
+- Brand palette per brief: red `#BF2034`, charcoal `#17191C`, white, warm grey `#F5F3F2` (tokens in `globals.css`; derived shades keep WCAG AA contrast).
+- Hero: brief headline/sub/supporting line/credibility strip verbatim; the founder video mockup stays in the hero at the owner's request (deviation from brief p.1, which asks for a client transformation image there); CTA above the fold and before the video on mobile. Simple brand header with no navigation.
+- One CTA everywhere: "Reserve My Workshop Seat" (sticky mobile bar included).
+- Outcome cards: brief copy verbatim, 2 × 2 grid, footnote, each linked to its case.
+- Cases: every figure from the deck, photos shown whole (no cropping), "Individual results vary" beside the proof, repeat CTA.
+- Mechanism: six steps, labelled as the coaching approach, registration does not include coaching.
+- Coach: "Meet the coach behind your transformation" with the founder portrait and the three training photos from the deck (uncropped, two equal-height rows) beside the bio. Video uses the new script opening.
+- Offer: "Your next chapter begins here." with date, time (IST), duration, format, fee and Q&A beside the CTA; paid coaching disclosed.
+- Library: brief title/wording, 12 titles in brief order, compact grid, "12 resources included with coaching." (no ₹12,000 value until supportable).
+- Commitment + required FAQs + separate medical-care note. Final CTA copy verbatim.
+- Form: name, email **or** mobile, session choice, required consent. Goal/marketing fields removed. Confirmation page: "You're registered.", date/time (IST), joining instructions, calendar link when scheduled, support contact when `site.contact` is set.
+- Analytics: added `traffic_source` (UTM + referrer host only). Existing CTA, case-view, form-start/submit, registration events kept.
+
+**Still needed from the owner (not invented)**
+- Repeated-weight-regain case with 6/12-month maintenance evidence (outcome card 02 shows "Verified maintenance case coming soon").
+- Client consent, dated redacted lab reports, short authentic quotes, obstacle and intervention lines per case.
+- Animesh's work/time constraints confirmed before calling him a busy professional.
+- Real founder video (60–90 s, captions); then wire video start/complete events.
+- Confirmed session date/time, joining link, reminder settings; support contact, privacy and terms.
+- Attendance and downstream qualified-call tracking need a backend.
+- Note: the deck's coach slide says 400+ clients; the brief says 600+. The page uses 600+ per the brief. Confirm.

@@ -196,8 +196,15 @@ export const bonusOutro =
  * NOT workshop-registration gifts, and must be labelled that way.
  * `icon` keys map to cover art in src/components/BonusIcons.tsx.
  */
+/** Section 06 (Workshop Outcome-First brief, p.6). */
+export const libraryTitle = "Fitness that goes wherever life takes you.";
 export const libraryIntro =
-  "Practical guides that support FitHappns coaching clients, built around familiar food, busy weeks and real life.";
+  "Your fitness shouldn’t disappear when you travel, eat out or have a demanding week. The FitHappns Lifestyle Library supports your transformation wherever life takes you.";
+/**
+ * The brief allows "₹12,000 combined value" only once the value is supportable
+ * and all resources exist. Until then it must read "12 resources included with coaching."
+ */
+export const libraryValueLine = "12 resources included with coaching.";
 export const libraryEligibility =
   "Included only with eligible paid FitHappns coaching. Not part of workshop registration.";
 
@@ -209,7 +216,7 @@ export const lifestyleLibrary = [
   { title: "Dining Out Handbook", category: "Eating out", value: "Manage restaurant and social meals.", icon: 6 },
   { title: "Indian Protein Handbook", category: "Nutrition", value: "Find practical protein sources.", icon: 10 },
   { title: "Smart Grocery Guide", category: "Nutrition", value: "Shop with purpose.", icon: 8 },
-  { title: "Busy Professional Meal Prep Guide", category: "Nutrition", value: "Simplify food preparation.", icon: "mealPrep" },
+  { title: "Busy Professional’s Meal Prep Guide", category: "Nutrition", value: "Simplify food preparation.", icon: "mealPrep" },
   { title: "Food Substitution Guide", category: "Nutrition", value: "Swap foods without losing direction.", icon: 2 },
   { title: "Consistency Handbook", category: "Habits", value: "Navigate setbacks and habits.", icon: 5 },
   { title: "Festival & Social Eating Guide", category: "Eating out", value: "Enjoy celebrations with flexibility.", icon: "festive" },

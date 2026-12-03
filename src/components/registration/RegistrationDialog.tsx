@@ -9,21 +9,31 @@ import { Alert, ArrowRight, Check, Close, Spinner } from "@/components/icons";
 import { EASE_OUT } from "@/components/motion";
 import { trackFormStart, trackLeadSubmitted, trackRegistrationConfirmed } from "@/lib/analytics";
 import {
-  GOAL_OPTIONS,
+  NEXT_SESSION,
   THANK_YOU_PATH,
   rememberRegistrationOrigin,
   submitRegistration,
   validate,
   type FieldErrors,
+  type FieldName,
   type RegistrationValues,
 } from "@/lib/registration";
 import { useRegistration } from "./RegistrationProvider";
 
 type Status = "idle" | "submitting" | "success" | "error";
 
-const EMPTY: RegistrationValues = { name: "", email: "", phone: "", goal: "", marketingOptIn: false };
-const FIELD_ORDER = ["name", "email", "phone"] as const;
-type ValidatedField = (typeof FIELD_ORDER)[number];
+const EMPTY: RegistrationValues = { name: "", email: "", phone: "", session: "", consent: false };
+const FIELD_ORDER: FieldName[] = ["name", "contact", "email", "phone", "session", "consent"];
+type TextField = "name" | "email" | "phone" | "session";
+/** Where each error's summary link should move focus. */
+const FIELD_TARGET: Record<FieldName, string> = {
+  name: "name",
+  contact: "email",
+  email: "email",
+  phone: "phone",
+  session: "session",
+  consent: "consent",
+};
 const FOCUSABLE =
   'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
@@ -35,9 +45,13 @@ export function RegistrationDialog() {
     router.push(THANK_YOU_PATH);
   }, [router]);
   const [mounted, setMounted] = useState(false);
-  const [values, setValues] = useState<RegistrationValues>(EMPTY);
+  // With a single session on offer, it is preselected so the form stays short.
+  const [values, setValues] = useState<RegistrationValues>(() => ({
+    ...EMPTY,
+    session: schedule.state === "scheduled" ? schedule.isoStart : NEXT_SESSION,
+  }));
   const [errors, setErrors] = useState<FieldErrors>({});
-  const [touched, setTouched] = useState<Partial<Record<ValidatedField, boolean>>>({});
+  const [touched, setTouched] = useState<Partial<Record<FieldName, boolean>>>({});
   const [status, setStatus] = useState<Status>("idle");
   const [serverError, setServerError] = useState("");
   const [showSummary, setShowSummary] = useState(false);
@@ -120,16 +134,30 @@ export function RegistrationDialog() {
     startedRef.current = true;
     trackFormStart(); // structural event only, no field values
   };
-  const setField = (k: ValidatedField | "goal", v: string) => {
+  /** Re-validate the given fields (plus the shared "contact" rule) after a change or blur. */
+  const refresh = (next: RegistrationValues, keys: FieldName[]) => {
+    const found = validate(next);
+    setErrors((prev) => {
+      const out = { ...prev };
+      for (const k of keys) out[k] = found[k];
+      if (prev.contact || showSummary) out.contact = found.contact;
+      return out;
+    });
+  };
+  const setField = (k: TextField, v: string) => {
     markStarted();
     const next = { ...values, [k]: v };
     setValues(next);
-    if (k !== "goal" && (touched[k] || showSummary)) setErrors((prev) => ({ ...prev, [k]: validate(next)[k] }));
+    if (touched[k] || showSummary) refresh(next, [k]);
   };
-  const onBlur = (k: ValidatedField) => {
+  const onBlur = (k: TextField) => {
     setTouched((t) => ({ ...t, [k]: true }));
-    setErrors((prev) => ({ ...prev, [k]: validate(values)[k] }));
+    refresh(values, [k]);
   };
+  const sessionOptions =
+    schedule.state === "scheduled"
+      ? [{ value: schedule.isoStart, label: `${schedule.longDate}, ${schedule.timeLabel}` }]
+      : [{ value: NEXT_SESSION, label: "Next available session (date to be announced)" }];
 
   const onSubmit = async (e: FormEvent) => {
     e.preventDefault();
@@ -160,7 +188,7 @@ export function RegistrationDialog() {
   };
 
   const errorList = FIELD_ORDER.filter((k) => errors[k]);
-  const submitLabel = "Reserve my workshop seat";
+  const submitLabel = "Reserve My Workshop Seat";
   const scheduleLine =
     schedule.state === "scheduled"
       ? `${schedule.longDate} · ${schedule.timeLabel} · ${workshop.durationMinutes} minutes, live`
@@ -255,7 +283,7 @@ export function RegistrationDialog() {
                       <ul className="mt-2 space-y-1 pl-7 text-[0.95rem]">
                         {errorList.map((k) => (
                           <li key={k}>
-                            <a href={`#${fid(k)}`} className="text-danger underline underline-offset-2">
+                            <a href={`#${fid(FIELD_TARGET[k])}`} className="text-danger underline underline-offset-2">
                               {errors[k]}
                             </a>
                           </li>
@@ -297,79 +325,119 @@ export function RegistrationDialog() {
                         className={inputCls(!!errors.name)}
                       />
                     </Field>
-                    <Field id={fid("email")} label="Email address" required error={errors.email}>
-                      <input
-                        id={fid("email")}
-                        name="email"
-                        type="email"
-                        inputMode="email"
-                        autoComplete="email"
-                        autoCapitalize="none"
-                        spellCheck={false}
-                        value={values.email}
-                        onChange={(e) => setField("email", e.target.value)}
-                        onBlur={() => onBlur("email")}
-                        {...inputA11y(fid("email"), errors.email, true)}
-                        className={inputCls(!!errors.email)}
-                      />
-                    </Field>
-                    <Field
-                      id={fid("phone")}
-                      label="Mobile number"
-                      required
-                      error={errors.phone}
-                      hint="Indian numbers can be entered without +91."
+                    <div
+                      role="group"
+                      aria-labelledby={`${uid}-contact-label`}
+                      aria-describedby={errors.contact ? `${uid}-contact-error` : `${uid}-contact-hint`}
+                      className="grid gap-4"
                     >
-                      <input
+                      <div>
+                        <p id={`${uid}-contact-label`} className="text-[0.95rem] font-semibold text-ink">
+                          Email or mobile
+                          <span className="text-accent" aria-hidden="true">
+                            {" "}
+                            *
+                          </span>
+                        </p>
+                        <p id={`${uid}-contact-hint`} className="mt-0.5 text-sm text-ink-muted">
+                          Give us at least one so we can send your joining details.
+                        </p>
+                        {errors.contact ? (
+                          <p id={`${uid}-contact-error`} className="mt-1.5 flex items-start gap-1.5 text-sm font-medium text-danger">
+                            <Alert className="mt-0.5 size-4 shrink-0" />
+                            {errors.contact}
+                          </p>
+                        ) : null}
+                      </div>
+                      <Field id={fid("email")} label="Email address" error={errors.email}>
+                        <input
+                          id={fid("email")}
+                          name="email"
+                          type="email"
+                          inputMode="email"
+                          autoComplete="email"
+                          autoCapitalize="none"
+                          spellCheck={false}
+                          value={values.email}
+                          onChange={(e) => setField("email", e.target.value)}
+                          onBlur={() => onBlur("email")}
+                          {...inputA11y(fid("email"), errors.email || errors.contact, false)}
+                          className={inputCls(!!(errors.email || errors.contact))}
+                        />
+                      </Field>
+                      <Field
                         id={fid("phone")}
-                        name="mobile"
-                        type="tel"
-                        inputMode="tel"
-                        autoComplete="tel"
-                        value={values.phone}
-                        onChange={(e) => setField("phone", e.target.value)}
-                        onBlur={() => onBlur("phone")}
-                        {...inputA11y(fid("phone"), errors.phone, true, true)}
-                        className={inputCls(!!errors.phone)}
-                      />
-                    </Field>
-                    <Field id={fid("goal")} label="Your primary goal" optional>
-                      <select
-                        id={fid("goal")}
-                        name="goal"
-                        value={values.goal}
-                        onChange={(e) => setField("goal", e.target.value)}
-                        className={`${inputCls(false)} select-native`}
+                        label="Mobile number"
+                        error={errors.phone}
+                        hint="Indian numbers can be entered without +91."
                       >
-                        <option value="">Choose a goal (optional)</option>
-                        {GOAL_OPTIONS.map((o) => (
-                          <option key={o} value={o}>
-                            {o}
+                        <input
+                          id={fid("phone")}
+                          name="mobile"
+                          type="tel"
+                          inputMode="tel"
+                          autoComplete="tel"
+                          value={values.phone}
+                          onChange={(e) => setField("phone", e.target.value)}
+                          onBlur={() => onBlur("phone")}
+                          {...inputA11y(fid("phone"), errors.phone || errors.contact, false, true)}
+                          className={inputCls(!!(errors.phone || errors.contact))}
+                        />
+                      </Field>
+                    </div>
+
+                    <Field id={fid("session")} label="Session" required error={errors.session}>
+                      <select
+                        id={fid("session")}
+                        name="session"
+                        value={values.session}
+                        onChange={(e) => setField("session", e.target.value)}
+                        onBlur={() => onBlur("session")}
+                        {...inputA11y(fid("session"), errors.session, true)}
+                        className={`${inputCls(!!errors.session)} select-native`}
+                      >
+                        <option value="">Choose a session</option>
+                        {sessionOptions.map((o) => (
+                          <option key={o.value} value={o.value}>
+                            {o.label}
                           </option>
                         ))}
                       </select>
                     </Field>
 
                     <div className="rounded-[var(--radius-md)] bg-surface-alt p-4 text-sm leading-relaxed text-ink-muted">
-                      <p>
-                        We&rsquo;ll use your details to confirm your registration and send session information and
-                        reminders. We don&rsquo;t share your goal with advertising platforms.
-                      </p>
-                      <label className="mt-3 flex min-h-11 cursor-pointer items-start gap-3 text-ink">
+                      <label className="flex min-h-11 cursor-pointer items-start gap-3 text-ink">
                         <input
+                          id={fid("consent")}
                           type="checkbox"
-                          name="marketingOptIn"
-                          checked={values.marketingOptIn}
+                          name="consent"
+                          checked={values.consent}
+                          aria-required="true"
+                          aria-invalid={errors.consent ? true : undefined}
+                          aria-describedby={errors.consent ? `${fid("consent")}-error` : undefined}
                           onChange={(e) => {
                             markStarted();
-                            setValues((v) => ({ ...v, marketingOptIn: e.target.checked }));
+                            const next = { ...values, consent: e.target.checked };
+                            setValues(next);
+                            if (errors.consent || showSummary) refresh(next, ["consent"]);
                           }}
                           className="mt-0.5 size-5 shrink-0 cursor-pointer accent-[var(--color-accent)]"
                         />
                         <span>
-                          Also send me occasional FitHappns tips and offers. <span className="text-ink-muted">(optional)</span>
+                          I agree that FitHappns may use these details to confirm my registration and send the joining
+                          link and reminders for this workshop.
+                          <span className="text-accent" aria-hidden="true">
+                            {" "}
+                            *
+                          </span>
                         </span>
                       </label>
+                      {errors.consent ? (
+                        <p id={`${fid("consent")}-error`} className="mt-1.5 flex items-start gap-1.5 text-sm font-medium text-danger">
+                          <Alert className="mt-0.5 size-4 shrink-0" />
+                          {errors.consent}
+                        </p>
+                      ) : null}
                     </div>
                   </fieldset>
 

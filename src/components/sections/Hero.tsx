@@ -6,7 +6,14 @@ import { RegisterButton } from "@/components/registration/RegisterButton";
 import { VideoMockup } from "@/components/sections/VideoMockup";
 import type { Schedule } from "@/lib/schedule";
 
+/**
+ * Section 01 "Sell the destination" (Workshop Outcome-First brief, p.1).
+ * Headline first, primary button above the fold. The founder video stays in the
+ * hero at the owner's request; on mobile the CTA comes before it. The card below
+ * the video carries the brief's credibility strip and the event facts.
+ */
 export function Hero({ schedule }: { schedule: Schedule }) {
+  const [l1, l2, l3] = workshop.heroLines;
   const dateText = schedule.state === "scheduled" ? `${schedule.shortDate}, ${schedule.timeLabel}` : "To be announced";
   return (
     <section
@@ -18,37 +25,32 @@ export function Hero({ schedule }: { schedule: Schedule }) {
         <HeroEntrance className="relative z-10 min-w-0">
           <HeroItem>
             <p className="eyebrow flex flex-wrap items-center gap-x-3 gap-y-1 text-accent">
-              <span>Live online workshop</span>
+              <span>Live FitHappns workshop</span>
               <span aria-hidden="true" className="hidden h-3 w-px bg-line-strong sm:block" />
               <span className="text-ink-muted">With {coach.name}</span>
             </p>
           </HeroItem>
 
           {/* H1 is not opacity-animated so the main message renders immediately */}
-          <h1 id="hero-title" className="display mt-5 text-[2.6rem] text-balance text-ink sm:text-[3.5rem] lg:text-[3.35rem] xl:text-[3.85rem]">
-            Lose the weight. Reclaim your health.{" "}
-            <em className="serif-accent text-accent">Build a stronger you.</em>
+          <h1 id="hero-title" className="display mt-5 text-[2.1rem] text-ink sm:text-[2.9rem] lg:text-[3.2rem] xl:text-[3.6rem]">
+            <span className="block">{l1}</span>
+            <span className="block">{l2}</span>
+            <em className="serif-accent mt-1 block text-accent">{l3}</em>
           </h1>
 
           <HeroItem>
-            <p className="mt-6 max-w-[36rem] text-[1.0625rem] leading-relaxed text-ink-muted sm:text-lg">{workshop.promise}</p>
+            <p className="mt-6 max-w-[34rem] text-[1.0625rem] leading-relaxed text-ink-muted sm:text-lg">{workshop.heroSub}</p>
           </HeroItem>
 
           <HeroItem>
-            <div id="hero-cta" className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-6 sm:gap-y-3">
-              <RegisterButton location="hero" size="lg" />
-              <a
-                href="#results"
-                className="inline-flex min-h-12 items-center justify-center gap-2 font-semibold sm:whitespace-nowrap text-ink underline decoration-accent decoration-2 underline-offset-[6px] hover:decoration-ink"
-              >
-                See real transformations
-              </a>
+            <div id="hero-cta" className="mt-8">
+              <RegisterButton location="hero" size="lg" className="w-full max-sm:min-h-13 max-sm:px-4 max-sm:text-base sm:w-auto" />
+              <p className="mt-3 max-w-[34rem] text-[0.95rem] leading-snug text-ink">{workshop.supportingLine}</p>
             </div>
           </HeroItem>
-
         </HeroEntrance>
 
-        {/* Top edge aligns with the H1 (eyebrow height + H1 margin); the hero fills the first screen on desktop */}
+        {/* Top edge aligns with the H1 (eyebrow height + H1 margin); both columns end level on desktop */}
         <HeroImage className="relative flex w-full min-w-0 flex-col gap-5 lg:mt-[2.6rem] lg:self-stretch">
           <VideoMockup tone="light" priority showCaption={false} />
           <div className="rounded-[var(--radius-lg)] border border-line bg-surface-alt lg:mt-auto">
@@ -59,14 +61,14 @@ export function Hero({ schedule }: { schedule: Schedule }) {
               </div>
               <p className="text-right leading-none">
                 <span className="block font-display text-2xl font-extrabold text-accent">{coach.clientsCoached}</span>
-                <span className="whitespace-nowrap text-xs uppercase tracking-wider text-ink-subtle">clients coached</span>
+                <span className="whitespace-nowrap text-xs uppercase tracking-wider text-ink-subtle">clients worldwide</span>
               </p>
             </div>
             <dl className="grid grid-cols-2 gap-x-5 gap-y-4 px-5 py-4 text-[0.95rem] sm:grid-cols-[1fr_1fr_0.7fr_1.4fr]">
               <Meta icon={<Live className="size-4" />} term="Format" value={workshop.format} />
               <Meta icon={<Clock className="size-4" />} term="Duration" value={`${workshop.durationMinutes} min`} />
               <Meta icon={<Ticket className="size-4" />} term="Fee" value="Free" />
-              <Meta icon={<Calendar className="size-4" />} term="Date" value={dateText} />
+              <Meta icon={<Calendar className="size-4" />} term="Date (IST)" value={dateText} />
             </dl>
           </div>
         </HeroImage>

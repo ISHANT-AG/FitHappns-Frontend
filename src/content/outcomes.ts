@@ -1,46 +1,50 @@
 /**
- * Section 02 "What would you like to change?" — four outcome cards, copy from the
- * developer handover PDF (Dec 2026). Each one sells the value of attending; none
- * promises that the workshop itself delivers a physical result.
- * `resultId` links to the matching transformation (same order); maintenance has
- * no verified case yet, so it has none.
+ * Section 02 "Dream outcomes" — the four cards from the Workshop Outcome-First
+ * developer brief (Dec 2026, p.2), verbatim and in this order. Outcome headlines
+ * must dominate; never replace them with "learn / discover / understand".
+ * `resultId` links each card to its matching client evidence in Results.
+ * "Repeated weight regain" has no verified maintenance case yet, so no link.
  */
 export type Outcome = {
-  id: "busy-professionals" | "repeated-dieting" | "metabolic-health" | "strength";
+  id: "busy-professionals" | "weight-regain" | "metabolic-health" | "strength";
   label: string;
   title: string;
   body: string;
-  note?: string;
+  /** Marks the headline with the footnote asterisk. */
+  footnote?: boolean;
   resultId?: string;
 };
+
+export const outcomesFootnote =
+  "An aspirational 12-week target for suitable clients, not a universal promise. Health improvements vary; coaching complements medical care. The workshop is a starting point, not a 12-week treatment or coaching programme.";
 
 export const outcomes: Outcome[] = [
   {
     id: "busy-professionals",
     label: "Busy professionals",
-    title: "Discover how to pursue 8–10 kg of weight loss in 12 weeks.",
-    body: "Learn how to make nutrition and exercise fit a demanding career, with realistic targets and without giving up familiar foods.",
-    note: "For suitable starting points; the workshop teaches a strategy, not a guaranteed result.",
+    title: "8–10 kilos lighter in 12 weeks.",
+    footnote: true,
+    body: "Fit into your old clothes again. Look fitter, feel more confident and keep the career and lifestyle you’ve worked hard to build.",
     resultId: "animesh",
   },
   {
-    id: "repeated-dieting",
-    label: "Repeated dieting",
-    title: "Learn how to lose fat without starting over again.",
-    body: "Understand why restrictive diets are hard to sustain and how to build a plan that supports lasting weight management.",
+    id: "weight-regain",
+    label: "Repeated weight regain",
+    title: "Lose the weight. Keep it off.",
+    body: "End the cycle of starting over. Enjoy your favourite foods without returning to restrictive crash diets.",
   },
   {
     id: "metabolic-health",
     label: "Metabolic health",
-    title: "Understand how to work towards a better blood report.",
-    body: "Learn how food, activity and weight management can support blood sugar and cholesterol, in partnership with medical care.",
+    title: "Better blood sugar. Healthier cholesterol.",
+    body: "A healthier future with more energy, greater peace of mind and measurable improvements you can see in your blood reports.",
     resultId: "vishal",
   },
   {
     id: "strength",
-    label: "Strength & aesthetics",
-    title: "Discover how to rebuild strength, energy and a better physique.",
-    body: "Learn the fundamentals of progressive training, recovery and nutrition, and how to begin from your current fitness level.",
+    label: "Strength and aesthetics",
+    title: "Feel younger. Look stronger.",
+    body: "Build a leaner, more athletic physique. Reclaim your strength, energy and physical confidence.",
     resultId: "ratnakar",
   },
 ];

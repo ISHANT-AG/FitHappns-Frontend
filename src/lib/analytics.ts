@@ -52,3 +52,26 @@ export function trackFormStart() {
 export function trackRegistrationConfirmed() {
   push({ event: "registration_confirmed", form_name: "workshop_registration" });
 }
+
+/**
+ * Traffic source (brief p.8). Sent once per page view: UTM tags and the
+ * referring host only. Never personal data.
+ */
+export function trackTrafficSource() {
+  if (typeof window === "undefined") return;
+  const q = new URLSearchParams(window.location.search);
+  let referrer = "";
+  try {
+    referrer = document.referrer ? new URL(document.referrer).hostname : "";
+  } catch {
+    /* ignore */
+  }
+  push({
+    event: "traffic_source",
+    utm_source: q.get("utm_source") ?? "",
+    utm_medium: q.get("utm_medium") ?? "",
+    utm_campaign: q.get("utm_campaign") ?? "",
+    referrer_host: referrer,
+    page_path: window.location.pathname,
+  });
+}

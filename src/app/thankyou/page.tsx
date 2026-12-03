@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Logo } from "@/components/Logo";
 import { Check } from "@/components/icons";
+import { site } from "@/content/site";
 import { workshop } from "@/content/workshop";
 import { getSchedule } from "@/lib/get-schedule";
 import { ThankYouActions } from "./ThankYouActions";
@@ -26,13 +27,14 @@ export default async function ThankYouPage() {
           <Check className="size-7" />
         </span>
         <p className="eyebrow mt-6 text-accent-on-dark">Registration confirmed</p>
-        <h1 className="display mt-2 text-5xl text-balance sm:text-7xl">
-          You&rsquo;re registered for the FitHappns workshop.
-        </h1>
+        <h1 className="display mt-2 text-5xl text-balance sm:text-7xl">You&rsquo;re registered.</h1>
+        <p className="mt-4 max-w-xl text-xl leading-relaxed text-ink-inverse-muted">
+          Your seat at the live FitHappns workshop with {workshop.coachName} is reserved.
+        </p>
         <dl className="mt-8 grid max-w-2xl gap-x-8 gap-y-4 border-y border-line-dark py-5 sm:grid-cols-2">
           {[
             ["Workshop", `${workshop.name} with ${workshop.coachName}`],
-            ["Date & time", schedule.state === "scheduled" ? `${schedule.longDate}, ${schedule.timeLabel}` : "To be announced"],
+            ["Date & time (IST)", schedule.state === "scheduled" ? `${schedule.longDate}, ${schedule.timeLabel}` : "To be announced"],
             ["Duration", `${workshop.durationMinutes} minutes`],
             ["Format", workshop.format],
           ].map(([t, v]) => (
@@ -42,21 +44,34 @@ export default async function ThankYouPage() {
             </div>
           ))}
         </dl>
-        <p className="mt-6 max-w-xl text-lg leading-relaxed text-ink-inverse-muted">
-          {schedule.state === "scheduled"
-            ? "Your joining link and reminders will be shared with you before the session."
-            : "The next session date is still to be confirmed. The date, joining link and reminders will be shared with you once it is."}
-        </p>
-        {schedule.state === "scheduled" ? (
-          <a
-            href={calendarUrl(schedule.isoStart)}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mt-5 inline-flex min-h-11 items-center self-start font-semibold underline decoration-accent-on-dark decoration-2 underline-offset-4"
-          >
-            Add to Google Calendar<span className="sr-only"> (opens in a new tab)</span>
-          </a>
-        ) : null}
+        <section aria-labelledby="joining-title" className="mt-8 max-w-2xl">
+          <h2 id="joining-title" className="font-display text-2xl font-bold tracking-[-0.02em]">How to join</h2>
+          <ol className="mt-4 list-decimal space-y-2 pl-5 text-lg leading-relaxed text-ink-inverse-muted marker:text-accent-on-dark">
+            <li>
+              {schedule.state === "scheduled"
+                ? "We’ll send your joining link to the email or mobile number you gave us."
+                : "Once the date is confirmed, we’ll send the date, time and joining link to the email or mobile number you gave us."}
+            </li>
+            <li>You&rsquo;ll get reminders 24 hours, 1 hour and 10 minutes before the session.</li>
+            <li>Join from a phone or computer a few minutes early. No equipment is needed.</li>
+          </ol>
+          {schedule.state === "scheduled" ? (
+            <a
+              href={calendarUrl(schedule.isoStart)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-5 inline-flex min-h-11 items-center font-semibold underline decoration-accent-on-dark decoration-2 underline-offset-4"
+            >
+              Add to Google Calendar<span className="sr-only"> (opens in a new tab)</span>
+            </a>
+          ) : null}
+          {site.contact ? (
+            <p className="mt-5 text-ink-inverse-muted">
+              Need help? Contact us at{" "}
+              {[site.contact.email, site.contact.phone].filter(Boolean).join(" or ")}.
+            </p>
+          ) : null}
+        </section>
         <ThankYouActions />
       </div>
     </main>

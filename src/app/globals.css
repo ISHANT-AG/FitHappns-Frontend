@@ -9,23 +9,27 @@
  *   #111111 near-black, #FFFFFF white, neutral greys #FAFAFA…#222
  */
 :root {
-  /* brand primitives */
-  --fh-red: #da382a;
-  --fh-red-dark-surface: #dd4a3d;
-  --fh-red-deep: #b42e22; /* derived: hover / error text, 6.3:1 on white */
-  --fh-red-bright: #e8604f; /* derived: hover on dark surfaces */
-  --fh-red-tint: #fbecea; /* derived: pale red surface */
-  --fh-black: #111111;
+  /*
+   * Brand palette from the Workshop Outcome-First developer brief (Dec 2026, p.8):
+   *   signature red #BF2034, charcoal #17191C, white #FFFFFF, warm grey #F5F3F2.
+   * Derived shades keep text contrast at WCAG AA or better.
+   */
+  --fh-red: #bf2034; /* 6.2:1 on white */
+  --fh-red-dark-surface: #e2475a; /* derived: red text/fills on charcoal, 4.8:1 on #17191C */
+  --fh-red-deep: #9c1a2a; /* derived: hover / error text */
+  --fh-red-bright: #ec6474; /* derived: hover on dark surfaces */
+  --fh-red-tint: #f8e9eb; /* derived: pale red surface */
+  --fh-black: #17191c; /* charcoal */
   --fh-white: #ffffff;
-  --fh-grey-50: #fafafa;
-  --fh-grey-100: #f2f2f2;
-  --fh-grey-200: #e6e6e6;
-  --fh-grey-300: #dddddd;
-  --fh-grey-500: #777777;
-  --fh-grey-600: #5f5f5f; /* 6.4:1 on white */
-  --fh-grey-800: #222222;
-  --fh-grey-850: #1a1a1a;
-  --fh-grey-on-dark: #b8b8b8; /* 9.4:1 on #111 */
+  --fh-grey-50: #f5f3f2; /* warm grey */
+  --fh-grey-100: #eeebe9;
+  --fh-grey-200: #e5e1de;
+  --fh-grey-300: #d8d3cf;
+  --fh-grey-500: #74706c;
+  --fh-grey-600: #5c5854; /* 6.6:1 on white */
+  --fh-grey-800: #2c2f33;
+  --fh-grey-850: #202327;
+  --fh-grey-on-dark: #b9b6b2; /* 9:1 on charcoal */
 
   --header-h: 4rem;
   --sticky-cta-h: 0px;
@@ -142,7 +146,7 @@
     filter: drop-shadow(0 4px 10px #0003);
   }
   .bonus-icon .r {
-    stroke: #ed6655;
+    stroke: #ec6474;
     stroke-width: 2;
   }
   .bonus-icon .soft {

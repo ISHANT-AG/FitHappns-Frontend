@@ -2,7 +2,9 @@
 
 import { AnimatePresence, motion } from "framer-motion";
 import { useId, useState } from "react";
-import { Plus } from "@/components/icons";
+import { site } from "@/content/site";
+import { workshop } from "@/content/workshop";
+import { Check, Info, Plus } from "@/components/icons";
 import { EASE_OUT, Reveal } from "@/components/motion";
 
 export function Faq({ items }: { items: { q: string; a: string }[] }) {
@@ -12,21 +14,38 @@ export function Faq({ items }: { items: { q: string; a: string }[] }) {
     <section id="faqs" aria-labelledby="faq-title" className="section-pad bg-surface">
       <div className="container-page grid gap-10 lg:grid-cols-[0.75fr_1.25fr] lg:gap-20">
         <Reveal className="lg:sticky lg:top-[calc(var(--header-h)+2rem)] lg:self-start">
-          <p className="eyebrow text-accent">FAQs</p>
-          <h2 id="faq-title" className="display mt-3 text-[2.6rem] sm:text-6xl">
-            Still have questions?
-            <br />
-            <em className="serif-accent text-accent">Start here.</em>
+          <p className="eyebrow text-accent">Our commitment</p>
+          <h2 id="faq-title" className="display mt-3 text-[2.25rem] sm:text-[3.25rem] lg:text-[3.5rem]">
+            Support that adapts <em className="serif-accent text-accent">as your life does.</em>
           </h2>
+          <p className="mt-5 flex gap-3 text-lg leading-relaxed text-ink">
+            <Check className="mt-1 size-5 shrink-0 text-accent" />
+            <span>{workshop.commitment}</span>
+          </p>
+          <p className="mt-3 text-[0.95rem] leading-relaxed text-ink-muted">
+            This describes optional paid coaching. We don&rsquo;t promise specific weight loss, diabetes remission,
+            normal cholesterol or permanent results.
+          </p>
+          <aside
+            aria-labelledby="medical-note-title"
+            className="mt-8 rounded-[var(--radius-md)] border border-line-strong bg-surface-alt p-5 text-[0.95rem] leading-relaxed text-ink-muted"
+          >
+            <p id="medical-note-title" className="flex items-center gap-2 font-semibold text-ink">
+              <Info className="size-5 text-accent" /> Medical care
+            </p>
+            <p className="mt-2">{site.healthNote}</p>
+          </aside>
         </Reveal>
-        <div className="border-t-2 border-ink">
+        <div>
+          <h3 className="font-display text-2xl font-bold tracking-[-0.02em] text-ink">Frequently asked questions</h3>
+          <div className="mt-5 border-t-2 border-ink">
           {items.map((item, i) => {
             const isOpen = open === i;
             const panelId = `${uid}-faq-${i}`;
             const btnId = `${uid}-faq-btn-${i}`;
             return (
               <div key={item.q} className="border-b border-line-strong">
-                <h3>
+                <h4>
                   <button
                     id={btnId}
                     type="button"
@@ -45,7 +64,7 @@ export function Faq({ items }: { items: { q: string; a: string }[] }) {
                       <Plus className="size-5" />
                     </span>
                   </button>
-                </h3>
+                </h4>
                 <AnimatePresence initial={false}>
                   {isOpen ? (
                     <motion.div
@@ -66,6 +85,7 @@ export function Faq({ items }: { items: { q: string; a: string }[] }) {
               </div>
             );
           })}
+          </div>
         </div>
       </div>
     </section>

@@ -66,5 +66,5 @@ export function resolveSchedule(
 /** One primary label and destination throughout (handover PDF). Same in both states. */
 export function ctaLabels(_schedule: Schedule) {
   void _schedule;
-  return { primary: "Reserve my workshop seat", short: "Reserve my seat" };
+  return { primary: "Reserve My Workshop Seat", short: "Reserve My Workshop Seat" };
 }

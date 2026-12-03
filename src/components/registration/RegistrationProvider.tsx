@@ -1,8 +1,8 @@
 "use client";
 
-import { createContext, useCallback, useContext, useMemo, useRef, useState, type ReactNode } from "react";
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import type { Schedule } from "@/lib/schedule";
-import { trackCtaClick } from "@/lib/analytics";
+import { trackCtaClick, trackTrafficSource } from "@/lib/analytics";
 
 type Ctx = {
   schedule: Schedule;
@@ -15,6 +15,7 @@ type Ctx = {
 const RegistrationContext = createContext<Ctx | null>(null);
 
 export function RegistrationProvider({ schedule, children }: { schedule: Schedule; children: ReactNode }) {
+  useEffect(() => trackTrafficSource(), []);
   const [isOpen, setIsOpen] = useState(false);
   const openerRef = useRef<HTMLElement | null>(null);
 
