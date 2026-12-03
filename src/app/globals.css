@@ -1,26 +1,211 @@
 @import "tailwindcss";
 
+/*
+ * FitHappns design tokens.
+ * Raw brand values live ONLY here. Components use the semantic names below.
+ * Source palette (live fithappns.com/ggl CSS):
+ *   #DA382A brand red on light surfaces (.ggl-lp --red)
+ *   #DD4A3D brand red on dark surfaces  (.ggl-lp .dark --red)
+ *   #111111 near-black, #FFFFFF white, neutral greys #FAFAFA…#222
+ */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* brand primitives */
+  --fh-red: #da382a;
+  --fh-red-dark-surface: #dd4a3d;
+  --fh-red-deep: #b42e22; /* derived: hover / error text, 6.3:1 on white */
+  --fh-red-bright: #e8604f; /* derived: hover on dark surfaces */
+  --fh-red-tint: #fbecea; /* derived: pale red surface */
+  --fh-black: #111111;
+  --fh-white: #ffffff;
+  --fh-grey-50: #fafafa;
+  --fh-grey-100: #f2f2f2;
+  --fh-grey-200: #e6e6e6;
+  --fh-grey-300: #dddddd;
+  --fh-grey-500: #777777;
+  --fh-grey-600: #5f5f5f; /* 6.4:1 on white */
+  --fh-grey-800: #222222;
+  --fh-grey-850: #1a1a1a;
+  --fh-grey-on-dark: #b8b8b8; /* 9.4:1 on #111 */
+
+  --header-h: 4rem;
+  --sticky-cta-h: 0px;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  /* semantic colour tokens → Tailwind utilities (bg-surface, text-accent, …) */
+  --color-surface: var(--fh-white);
+  --color-surface-alt: var(--fh-grey-50);
+  --color-surface-sunk: var(--fh-grey-100);
+  --color-surface-dark: var(--fh-black);
+  --color-surface-dark-raised: var(--fh-grey-850);
+  --color-surface-accent: var(--fh-red);
+  --color-surface-accent-tint: var(--fh-red-tint);
+
+  --color-ink: var(--fh-black);
+  --color-ink-muted: var(--fh-grey-600);
+  --color-ink-subtle: var(--fh-grey-500);
+  --color-ink-inverse: var(--fh-white);
+  --color-ink-inverse-muted: var(--fh-grey-on-dark);
+
+  --color-accent: var(--fh-red);
+  --color-accent-strong: var(--fh-red-deep);
+  --color-accent-on-dark: var(--fh-red-dark-surface);
+  --color-accent-on-dark-hover: var(--fh-red-bright);
+
+  --color-line: var(--fh-grey-200);
+  --color-line-strong: var(--fh-grey-300);
+  --color-line-dark: var(--fh-grey-800);
+
+  --color-danger: var(--fh-red-deep);
+
+  --font-display: var(--font-bricolage), Arial, sans-serif;
+  --font-sans: var(--font-bricolage), Arial, sans-serif;
+  --font-serif: var(--font-instrument-serif), Georgia, serif;
+
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 14px;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  html {
+    scroll-padding-top: calc(var(--header-h) + 16px);
+    -webkit-text-size-adjust: 100%;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  body {
+    background: var(--color-surface);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* Visible, consistent focus for every interactive element */
+  :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+    outline: 3px solid var(--fh-red);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+  .on-dark :where(a, button, input, select, textarea, [tabindex]):focus-visible {
+    outline-color: var(--fh-white);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer components {
+  .text-balance {
+    text-wrap: balance;
+  }
+  .text-pretty {
+    text-wrap: pretty;
+  }
+
+  /* Display type: matches the live /ggl headings (Bricolage Grotesque 700, tight tracking) */
+  .display {
+    font-family: var(--font-display);
+    font-weight: 700;
+    letter-spacing: -0.035em;
+    line-height: 1.04;
+  }
+
+  /* Serif italic accents, matching the live page's <em> and numerals */
+  .serif-accent {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-weight: 400;
+    font-size: 1.14em;
+    letter-spacing: -0.01em;
+    line-height: 0.95;
+  }
+  .serif-num {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-weight: 400;
+    letter-spacing: 0;
+  }
+
+  /* Bonus cover line icons (from the live /ggl cards) */
+  .bonus-icon {
+    fill: none;
+    stroke: #fff;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    filter: drop-shadow(0 4px 10px #0003);
+  }
+  .bonus-icon .r {
+    stroke: #ed6655;
+    stroke-width: 2;
+  }
+  .bonus-icon .soft {
+    stroke: #d4d0cc;
+    stroke-width: 1.4;
+  }
+
+  .eyebrow {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 0.8125rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+
+  .container-page {
+    width: 100%;
+    max-width: 76rem;
+    margin-inline: auto;
+    padding-inline: 1rem;
+  }
+  @media (min-width: 640px) {
+    .container-page {
+      padding-inline: 1.5rem;
+    }
+  }
+  @media (min-width: 1024px) {
+    .container-page {
+      padding-inline: 2rem;
+    }
+  }
+
+  .section-pad {
+    padding-block: 4.5rem;
+  }
+  @media (min-width: 768px) {
+    .section-pad {
+      padding-block: 6.5rem;
+    }
+  }
+
+  /* Leave room for the mobile sticky CTA so it never covers the footer */
+  @media (max-width: 767px) {
+    .pb-sticky {
+      padding-bottom: calc(var(--sticky-cta-h) + env(safe-area-inset-bottom));
+    }
+  }
+
+  /* Select chevron (keeps native select for accessibility & mobile pickers) */
+  .select-native {
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23111' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.9rem center;
+    padding-right: 2.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
 }

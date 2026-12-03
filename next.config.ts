@@ -1,7 +1,6 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
   cacheComponents: true,
   partialPrefetching: true,
   turbopack: {
@@ -11,6 +10,10 @@ const nextConfig: NextConfig = {
         as: "*.css",
       },
     },
+  },
+  // Standalone build only: the main FitHappns app has its own homepage at "/".
+  async redirects() {
+    return [{ source: "/", destination: "/ggl", permanent: false }];
   },
 };
 
