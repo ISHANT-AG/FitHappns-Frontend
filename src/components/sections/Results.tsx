@@ -49,8 +49,8 @@ function ResultCase({ t, flip }: { t: Transformation; flip: boolean }) {
         </div>
 
         {/* Full case details */}
-        <div className="flex flex-col p-5 sm:p-8 lg:p-10">
-          <p className="eyebrow flex items-center gap-3 text-accent">
+        <div className="flex flex-col p-5 sm:p-8 lg:p-10 max-md:text-center">
+          <p className="eyebrow flex items-center gap-3 text-accent max-md:justify-center">
             <span className="serif-num text-2xl normal-case tracking-normal">{t.num}</span>
             {t.outcome}
           </p>
@@ -69,7 +69,7 @@ function ResultCase({ t, flip }: { t: Transformation; flip: boolean }) {
             {t.metrics.map((m) => (
               <div key={m.label} className="min-w-0">
                 <dt className="text-xs font-semibold uppercase tracking-[0.12em] text-accent">{m.label}</dt>
-                <dd className="mt-1 font-display text-[1.45rem] font-bold leading-none tracking-[-0.02em] text-ink sm:text-[1.9rem]">
+                <dd className="mt-1 whitespace-nowrap font-display text-[1.25rem] font-bold leading-none tracking-[-0.02em] text-ink min-[400px]:text-[1.45rem] sm:text-[1.9rem]">
                   {m.value}
                 </dd>
               </div>

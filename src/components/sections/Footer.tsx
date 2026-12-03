@@ -5,7 +5,7 @@ export function Footer() {
   return (
     <footer className="on-dark pb-sticky border-t border-line-dark bg-surface-dark text-ink-inverse">
       <div className="container-page py-14">
-        <div className="grid gap-10 md:grid-cols-[1fr_auto] md:items-start">
+        <div className="grid gap-10 md:grid-cols-[1fr_auto] md:items-start max-md:justify-items-center max-md:text-center">
           <div>
             <Logo height={40} />
             <p className="mt-6 max-w-xl rounded-[var(--radius-md)] border border-line-dark p-4 text-sm leading-relaxed text-ink-inverse-muted">
@@ -29,7 +29,7 @@ export function Footer() {
             </nav>
           ) : null}
         </div>
-        <div className="mt-10 flex flex-col gap-2 border-t border-line-dark pt-6 text-sm text-ink-inverse-muted sm:flex-row sm:justify-between">
+        <div className="mt-10 flex flex-col gap-2 border-t border-line-dark pt-6 text-sm text-ink-inverse-muted sm:flex-row sm:justify-between max-md:items-center max-md:text-center">
           <p>&copy; {site.copyrightYear} {site.brand}.</p>
           <p>{site.brandLine}</p>
         </div>

@@ -48,7 +48,7 @@ export function Coach() {
   return (
     <section id="coach" aria-labelledby="coach-title" className="on-dark section-pad bg-surface-dark text-ink-inverse">
       <div className="container-page">
-        <Reveal className="max-w-3xl">
+        <Reveal className="max-w-3xl max-md:mx-auto max-md:text-center">
           <p className="eyebrow text-accent-on-dark">Your coach</p>
           <h2 id="coach-title" className="display mt-3 text-[2.25rem] text-balance sm:text-[3.5rem]">
             Meet the coach behind <em className="serif-accent text-accent-on-dark">your transformation.</em>
@@ -65,7 +65,7 @@ export function Coach() {
             <div aria-hidden="true" className="absolute -bottom-3 -left-3 h-20 w-20 rounded-bl-[var(--radius-lg)] border-b-4 border-l-4 border-accent-on-dark" />
           </Reveal>
 
-          <div>
+          <div className="max-md:text-center">
             <Reveal>
               <p className="font-display text-3xl font-bold tracking-[-0.02em]">{coach.name}</p>
               <p className="mt-1 text-[0.95rem] font-semibold uppercase tracking-[0.12em] text-ink-inverse-muted">
@@ -77,11 +77,11 @@ export function Coach() {
 
             <RevealGroup as="div" className="mt-6 grid grid-cols-2 border-y border-line-dark">
               <RevealItem className="py-5 pr-4">
-                <p className="font-display text-5xl font-extrabold leading-none text-accent-on-dark">{coach.experience}</p>
+                <p className="font-display text-[2.4rem] sm:text-5xl font-extrabold leading-none text-accent-on-dark">{coach.experience}</p>
                 <p className="mt-2 text-sm font-semibold uppercase tracking-wider text-ink-inverse-muted">Of coaching</p>
               </RevealItem>
               <RevealItem className="border-l border-line-dark py-5 pl-6">
-                <p className="font-display text-5xl font-extrabold leading-none text-ink-inverse">{coach.clientsCoached}</p>
+                <p className="font-display text-[2.4rem] sm:text-5xl font-extrabold leading-none text-ink-inverse">{coach.clientsCoached}</p>
                 <p className="mt-2 text-sm font-semibold uppercase tracking-wider text-ink-inverse-muted">
                   Clients worldwide
                 </p>
@@ -89,7 +89,7 @@ export function Coach() {
             </RevealGroup>
 
             <Reveal>
-              <ul aria-label="Credentials" className="mt-6 space-y-2.5">
+              <ul aria-label="Credentials" className="mt-6 space-y-2.5 max-md:mx-auto max-md:w-fit max-md:text-left">
                 {coach.credentials.map((c) => (
                   <li key={c} className="flex gap-2.5 text-ink-inverse-muted">
                     <Check className="mt-0.5 size-5 shrink-0 text-accent-on-dark" />
@@ -97,7 +97,7 @@ export function Coach() {
                   </li>
                 ))}
               </ul>
-              <figure className="mt-8 border-l-2 border-accent-on-dark pl-5">
+              <figure className="mt-8 border-l-2 border-accent-on-dark pl-5 max-md:border-l-0 max-md:border-t-2 max-md:pl-0 max-md:pt-5">
                 <blockquote className="text-xl font-semibold leading-snug text-ink-inverse">
                   &ldquo;{coach.quote}&rdquo;
                 </blockquote>

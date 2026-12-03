@@ -22,9 +22,9 @@ export function Hero({ schedule }: { schedule: Schedule }) {
       className="relative overflow-hidden bg-surface lg:flex lg:min-h-[calc(100svh-var(--header-h))] lg:items-center"
     >
       <div className="container-page grid gap-10 pb-12 pt-8 md:pt-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-start lg:gap-14 lg:py-14 xl:gap-16">
-        <HeroEntrance className="relative z-10 min-w-0">
+        <HeroEntrance className="relative z-10 min-w-0 max-md:text-center">
           <HeroItem>
-            <p className="eyebrow flex flex-wrap items-center gap-x-3 gap-y-1 text-accent">
+            <p className="eyebrow flex flex-wrap items-center gap-x-3 gap-y-1 text-accent max-md:justify-center">
               <span>Live FitHappns workshop</span>
               <span aria-hidden="true" className="hidden h-3 w-px bg-line-strong sm:block" />
               <span className="text-ink-muted">With {coach.name}</span>
@@ -39,13 +39,13 @@ export function Hero({ schedule }: { schedule: Schedule }) {
           </h1>
 
           <HeroItem>
-            <p className="mt-6 max-w-[34rem] text-[1.0625rem] leading-relaxed text-ink-muted sm:text-lg">{workshop.heroSub}</p>
+            <p className="mt-6 max-w-[34rem] max-md:mx-auto text-[1.0625rem] leading-relaxed text-ink-muted sm:text-lg">{workshop.heroSub}</p>
           </HeroItem>
 
           <HeroItem>
             <div id="hero-cta" className="mt-8">
               <RegisterButton location="hero" size="lg" className="w-full max-sm:min-h-13 max-sm:px-4 max-sm:text-base sm:w-auto" />
-              <p className="mt-3 max-w-[34rem] text-[0.95rem] leading-snug text-ink">{workshop.supportingLine}</p>
+              <p className="mt-3 max-w-[34rem] max-md:mx-auto text-[0.95rem] leading-snug text-ink">{workshop.supportingLine}</p>
             </div>
           </HeroItem>
         </HeroEntrance>
@@ -54,17 +54,17 @@ export function Hero({ schedule }: { schedule: Schedule }) {
         <HeroImage className="relative flex w-full min-w-0 flex-col gap-5 lg:mt-[2.6rem] lg:self-stretch">
           <VideoMockup tone="light" priority showCaption={false} />
           <div className="rounded-[var(--radius-lg)] border border-line bg-surface-alt lg:mt-auto">
-            <div className="flex items-center justify-between gap-3 border-b border-line px-5 py-4">
+            <div className="flex items-center justify-between gap-3 border-b border-line px-5 py-4 max-md:flex-col max-md:text-center">
               <div>
                 <p className="font-display text-lg font-bold leading-none tracking-[-0.01em]">{coach.name}</p>
                 <p className="mt-1 text-sm text-ink-muted">Founder &amp; head coach · {coach.experience} coaching</p>
               </div>
-              <p className="text-right leading-none">
+              <p className="text-right leading-none max-md:text-center">
                 <span className="block font-display text-2xl font-extrabold text-accent">{coach.clientsCoached}</span>
                 <span className="whitespace-nowrap text-xs uppercase tracking-wider text-ink-subtle">clients worldwide</span>
               </p>
             </div>
-            <dl className="grid grid-cols-2 gap-x-5 gap-y-4 px-5 py-4 text-[0.95rem] sm:grid-cols-[1fr_1fr_0.7fr_1.4fr]">
+            <dl className="grid grid-cols-2 gap-x-5 gap-y-4 px-5 py-4 max-md:text-center text-[0.95rem] sm:grid-cols-[1fr_1fr_0.7fr_1.4fr]">
               <Meta icon={<Live className="size-4" />} term="Format" value={workshop.format} />
               <Meta icon={<Clock className="size-4" />} term="Duration" value={`${workshop.durationMinutes} min`} />
               <Meta icon={<Ticket className="size-4" />} term="Fee" value="Free" />
@@ -80,7 +80,7 @@ export function Hero({ schedule }: { schedule: Schedule }) {
 function Meta({ icon, term, value }: { icon: React.ReactNode; term: string; value: string }) {
   return (
     <div>
-      <dt className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-ink-subtle">
+      <dt className="flex items-center gap-1.5 max-md:justify-center text-xs font-semibold uppercase tracking-wider text-ink-subtle">
         <span className="text-accent">{icon}</span>
         {term}
       </dt>

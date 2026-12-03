@@ -96,7 +96,7 @@ export function Bonuses() {
                 </div>
 
                 {/* Details */}
-                <div className="flex flex-1 flex-col border-t border-line px-3 pb-3.5 pt-3">
+                <div className="flex flex-1 flex-col border-t border-line px-3 pb-3.5 pt-3 max-md:text-center">
                   <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-accent">
                     {num} · {b.category}
                   </p>
