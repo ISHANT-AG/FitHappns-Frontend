@@ -1,36 +1,51 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# FitHappns: The Fit Professional (/ggl redesign)
 
-## Getting Started
+Redesigned workshop landing page for busy professionals. **Front end only for now:** there are no API routes, and the registration form shows its states without sending data. Next.js 16 (App Router, Cache Components), TypeScript, Tailwind CSS v4 and Framer Motion.
 
-First, run the development server:
+## Run locally
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev           # http://localhost:3000/ggl
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Production build:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+npm run build && npm run start
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Checks: `npm run typecheck`, `npm run lint`, `npm run build`.
 
-## Learn More
+## Where things live
 
-To learn more about Next.js, take a look at the following resources:
+| What | File |
+|---|---|
+| **Workshop schedule & offer (single source of truth)** | `src/content/workshop.ts` (set `nextSession` to announce a date) |
+| Brand facts, coach, nav, health note, contact/legal slots | `src/content/site.ts` |
+| Outcomes, recognition rows, principles | `src/content/outcomes.ts` |
+| All 12 bonuses + grouping | `src/content/bonuses.ts` |
+| FAQs | `src/content/faqs.ts` |
+| Client case studies (**off** until consent is confirmed) | `src/content/proof.ts` |
+| Colour, type and spacing tokens | `src/app/globals.css` |
+| Registration form logic (validation; front-end only, nothing is sent) | `src/lib/registration.ts` |
+| Analytics events (no form data ever) | `src/lib/analytics.ts` |
+| Strategy + content migration map | `docs/STRATEGY_AND_CONTENT_MAP.md` |
+| Delivery report & launch checklist | `docs/DELIVERY.md` |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Announcing the next workshop
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Edit `src/content/workshop.ts`:
 
-## Deploy on Vercel
+```ts
+nextSession: { date: "2027-01-10", time: "11:00" }, // IST
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+The page fills in the date across the hero, workshop card, FAQ, sticky bar, final CTA and dialog. It also adds Event structured data. Once that start time passes, the page falls back to "to be announced" automatically (re-checked hourly).
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Merging into the main FitHappns app
+
+- Copy `src/app/ggl`, `src/components`, `src/content`, `src/lib`, `public/images` and the tokens in `globals.css`.
+- **Do not** copy `src/app/thankyou` or the `/` redirect in `next.config.ts`. The main app already has its own `/thankyou` and homepage.
+- Replace `submitRegistration` in `src/lib/registration.ts` with the app's real signup call and attribution util, and keep the Mixpanel `cta_click` / `form_submit` calls next to `trackCtaClick` / `trackLeadSubmitted`.
+# FitHappns-Frontend
