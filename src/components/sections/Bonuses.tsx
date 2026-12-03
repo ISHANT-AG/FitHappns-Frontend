@@ -3,17 +3,17 @@ import { bonusIcons, extraIcons } from "@/components/BonusIcons";
 import { Info } from "@/components/icons";
 import { Reveal, RevealGroup, RevealItem } from "@/components/motion";
 
-/** Red glow position per card, cycling every 6 cards (matches the live cover art). */
+/** Red glow position per cover, cycling every 6 (keeps the live site's cover art language). */
 const glowPositions = ["20% 0", "100% 0", "50% 0", "0 55%", "100% 45%", "50% 100%"];
 
 function coverBackground(index: number) {
   const pos = glowPositions[index % glowPositions.length];
-  const base = index % 6 === 0 ? "linear-gradient(170deg,#222,#111 72%)" : "#111";
-  return `radial-gradient(#ffffff13 1px, transparent 1.4px) 0 0/14px 14px, radial-gradient(120% 85% at ${pos}, #da382a88, transparent 62%), ${base}`;
+  return `radial-gradient(#ffffff12 1px, transparent 1.4px) 0 0/12px 12px, radial-gradient(120% 80% at ${pos}, #da382a80, transparent 62%), linear-gradient(170deg,#232323,#111 70%)`;
 }
 
 /**
- * "The FitHappns Lifestyle Library" (handover PDF, section 06).
+ * "The FitHappns Lifestyle Library" (handover PDF, section 06): a consistent
+ * branded cover system shown as 3D book mockups with readable titles.
  * Coaching-programme resources, clearly labelled as NOT included with workshop registration.
  */
 export function Bonuses() {
@@ -34,7 +34,7 @@ export function Bonuses() {
 
         <RevealGroup
           as="ol"
-          className="mt-8 grid grid-cols-2 gap-3 sm:mt-11 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4 lg:gap-5"
+          className="mt-10 grid grid-cols-2 gap-3 sm:mt-12 sm:grid-cols-3 sm:gap-5 lg:grid-cols-4 lg:gap-6"
         >
           {lifestyleLibrary.map((b, i) => {
             const num = String(i + 1).padStart(2, "0");
@@ -43,39 +43,72 @@ export function Bonuses() {
               <RevealItem
                 as="li"
                 key={b.title}
-                className="group flex min-w-0 flex-col overflow-hidden rounded-2xl border border-line bg-surface-alt shadow-[0_2px_3px_#11111107,0_14px_26px_-20px_#11111144] transition-[translate,box-shadow] duration-300 hover:-translate-y-1.5 hover:shadow-[0_26px_40px_-26px_#11111177]"
+                className="group flex min-w-0 flex-col overflow-hidden rounded-2xl border border-line bg-surface transition-[translate,box-shadow,border-color] duration-300 hover:-translate-y-1 hover:border-line-strong hover:shadow-[0_24px_40px_-28px_#11111166]"
               >
+                {/* Stage with the 3D book */}
                 <div
-                  className="relative flex h-[230px] flex-col justify-end p-3 text-white sm:h-[240px] sm:p-4"
-                  style={{ background: coverBackground(i) }}
+                  className="relative flex items-center justify-center px-6 pb-6 pt-7 sm:px-8 sm:pb-8 sm:pt-9"
+                  style={{
+                    background:
+                      "radial-gradient(90% 70% at 50% 100%, #da382a14, transparent 70%), linear-gradient(#fafafa, #f2f2f2)",
+                  }}
                 >
-                  <span
-                    aria-hidden="true"
-                    className="absolute right-2.5 top-2.5 rounded-[7px] border border-white/45 px-1 py-[7px] text-[9px] font-medium leading-none tracking-[0.14em] [writing-mode:vertical-rl] sm:right-3 sm:top-3 sm:px-[5px] sm:py-[9px] sm:text-[11px]"
-                  >
-                    GUIDE {num}
-                  </span>
-                  <svg
-                    viewBox="0 0 64 64"
-                    aria-hidden="true"
-                    className="bonus-icon absolute left-[calc(50%-10px)] top-[19px] size-[43px] -translate-x-1/2 transition-[scale] duration-400 group-hover:scale-[1.06] sm:top-[22px] sm:size-[54px]"
-                  >
-                    {icon}
-                  </svg>
-                  <h3 className="text-[15px] font-semibold leading-[1.25] tracking-[-0.015em] text-balance sm:text-[17px]">
-                    <span className="sr-only">Guide {num}: </span>
-                    {b.title}
-                  </h3>
-                  <span
-                    aria-hidden="true"
-                    className="mt-3 block h-0.5 w-7 bg-white/70 transition-[width,background-color] duration-400 group-hover:w-[52px] group-hover:bg-accent-on-dark"
-                  />
+                  <div className="[perspective:900px]">
+                    <div className="relative w-[7.6rem] transition-transform duration-500 ease-out [transform:rotateY(-14deg)_rotateX(2deg)] group-hover:[transform:rotateY(-4deg)] motion-reduce:transition-none sm:w-[9.5rem] lg:w-[10.25rem]">
+                      {/* Page block behind the cover */}
+                      <div aria-hidden="true" className="absolute inset-y-[3px] -right-[7px] left-3 rounded-r-[6px] bg-[repeating-linear-gradient(90deg,#fff_0_2px,#e4e4e4_2px_3px)] shadow-[2px_2px_0_#d6d6d6]" />
+                      {/* Cover */}
+                      <div
+                        className="relative flex aspect-[3/4] flex-col overflow-hidden rounded-[4px_8px_8px_4px] p-2.5 pl-4 text-white shadow-[0_18px_28px_-12px_#11111199,0_4px_8px_-4px_#11111155] sm:p-3.5 sm:pl-5"
+                        style={{ background: coverBackground(i) }}
+                      >
+                        {/* Spine */}
+                        <div aria-hidden="true" className="absolute inset-y-0 left-0 w-2.5 bg-gradient-to-r from-black/60 via-white/10 to-transparent sm:w-3" />
+                        <div aria-hidden="true" className="absolute inset-y-0 left-2.5 w-px bg-white/15 sm:left-3" />
+
+                        <div aria-hidden="true" className="flex items-center justify-between text-[7px] font-semibold uppercase tracking-[0.16em] text-white/70 sm:text-[8.5px]">
+                          <span>{b.category}</span>
+                          <span className="text-accent-on-dark">{num}</span>
+                        </div>
+
+                        <div className="flex flex-1 items-center justify-center">
+                          <span className="flex size-12 items-center justify-center rounded-full bg-white/[0.06] ring-1 ring-white/15 sm:size-16">
+                            <svg viewBox="0 0 64 64" aria-hidden="true" className="bonus-icon size-8 sm:size-10">
+                              {icon}
+                            </svg>
+                          </span>
+                        </div>
+
+                        <p aria-hidden="true" className="text-[10.5px] font-semibold leading-[1.2] tracking-[-0.01em] text-balance sm:text-[13px]">
+                          {b.title}
+                        </p>
+                        <div aria-hidden="true" className="mt-2 flex items-center justify-between">
+                          <span className="block h-0.5 w-5 bg-accent-on-dark" />
+                          <span className="text-[6.5px] font-bold uppercase tracking-[0.18em] text-white/55 sm:text-[7.5px]">
+                            FitHappns
+                          </span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
                 </div>
 
-                <div className="flex flex-1 flex-col gap-3 px-[11px] py-3.5 sm:gap-3.5 sm:px-4 sm:pb-4 sm:pt-4">
-                  <p className="text-[14px] font-medium leading-[1.4] text-ink sm:text-base">{b.value}</p>
-                  <p className="mt-auto border-t border-line pt-3 text-[11px] font-medium leading-tight text-ink-subtle sm:text-xs">
-                    With <b className="font-semibold text-accent">eligible paid coaching</b>
+                {/* Details */}
+                <div className="flex flex-1 flex-col border-t border-line px-3.5 pb-4 pt-3.5 sm:px-5 sm:pb-5 sm:pt-4">
+                  <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-accent sm:text-[11px]">
+                    <span className="hidden sm:inline">Guide {num} · </span>
+                    {b.category}
+                  </p>
+                  <h3 className="mt-1.5 text-[15px] font-semibold leading-snug tracking-[-0.01em] text-ink sm:text-[17px]">
+                    {b.title}
+                  </h3>
+                  <p className="mt-1 text-[13px] leading-snug text-ink-muted sm:text-[15px]">{b.value}</p>
+                  <p className="mt-auto pt-3 text-[11px] font-medium leading-tight text-ink-subtle sm:text-xs">
+                    <span className="inline-flex items-center gap-1.5 rounded-full bg-surface-alt px-2.5 py-1 ring-1 ring-line">
+                      <span aria-hidden="true" className="size-1.5 rounded-full bg-accent" />
+                      <span className="sm:hidden">Paid coaching only</span>
+                      <span className="hidden sm:inline">With eligible paid coaching</span>
+                    </span>
                   </p>
                 </div>
               </RevealItem>

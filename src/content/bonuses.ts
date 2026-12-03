@@ -202,16 +202,16 @@ export const libraryEligibility =
   "Included only with eligible paid FitHappns coaching. Not part of workshop registration.";
 
 export const lifestyleLibrary = [
-  { title: "Indian Nutrition Handbook", value: "Build meals around familiar foods.", icon: 1 },
-  { title: "Home Workout Blueprint", value: "Train with minimal equipment.", icon: 11 },
-  { title: "Travel Workout Guide", value: "Exercise on the move.", icon: 4 },
-  { title: "Travel Nutrition Guide", value: "Eat well away from home.", icon: "travelFood" },
-  { title: "Dining Out Handbook", value: "Manage restaurant and social meals.", icon: 6 },
-  { title: "Indian Protein Handbook", value: "Find practical protein sources.", icon: 10 },
-  { title: "Smart Grocery Guide", value: "Shop with purpose.", icon: 8 },
-  { title: "Busy Professional Meal Prep Guide", value: "Simplify food preparation.", icon: "mealPrep" },
-  { title: "Food Substitution Guide", value: "Swap foods without losing direction.", icon: 2 },
-  { title: "Consistency Handbook", value: "Navigate setbacks and habits.", icon: 5 },
-  { title: "Festival & Social Eating Guide", value: "Enjoy celebrations with flexibility.", icon: "festive" },
-  { title: "Weight Maintenance Blueprint", value: "Build skills for life after fat loss.", icon: 9 },
+  { title: "Indian Nutrition Handbook", category: "Nutrition", value: "Build meals around familiar foods.", icon: 1 },
+  { title: "Home Workout Blueprint", category: "Training", value: "Train with minimal equipment.", icon: 11 },
+  { title: "Travel Workout Guide", category: "Training", value: "Exercise on the move.", icon: 4 },
+  { title: "Travel Nutrition Guide", category: "Nutrition", value: "Eat well away from home.", icon: "travelFood" },
+  { title: "Dining Out Handbook", category: "Eating out", value: "Manage restaurant and social meals.", icon: 6 },
+  { title: "Indian Protein Handbook", category: "Nutrition", value: "Find practical protein sources.", icon: 10 },
+  { title: "Smart Grocery Guide", category: "Nutrition", value: "Shop with purpose.", icon: 8 },
+  { title: "Busy Professional Meal Prep Guide", category: "Nutrition", value: "Simplify food preparation.", icon: "mealPrep" },
+  { title: "Food Substitution Guide", category: "Nutrition", value: "Swap foods without losing direction.", icon: 2 },
+  { title: "Consistency Handbook", category: "Habits", value: "Navigate setbacks and habits.", icon: 5 },
+  { title: "Festival & Social Eating Guide", category: "Eating out", value: "Enjoy celebrations with flexibility.", icon: "festive" },
+  { title: "Weight Maintenance Blueprint", category: "Habits", value: "Build skills for life after fat loss.", icon: 9 },
 ] as const;
