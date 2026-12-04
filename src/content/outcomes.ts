@@ -3,27 +3,21 @@
  * developer brief (Dec 2026, p.2), verbatim and in this order. Outcome headlines
  * must dominate; never replace them with "learn / discover / understand".
  * `resultId` links each card to its matching client evidence in Results.
- * "Repeated weight regain" has no verified maintenance case yet, so no link.
+ * "Repeated weight regain" links to the anonymous thyroid + PCOS case (client request, Dec 2026).
  */
 export type Outcome = {
   id: "busy-professionals" | "weight-regain" | "metabolic-health" | "strength";
   label: string;
   title: string;
   body: string;
-  /** Marks the headline with the footnote asterisk. */
-  footnote?: boolean;
   resultId?: string;
 };
-
-export const outcomesFootnote =
-  "An aspirational 12-week target for suitable clients, not a universal promise. Health improvements vary; coaching complements medical care. The workshop is a starting point, not a 12-week treatment or coaching programme.";
 
 export const outcomes: Outcome[] = [
   {
     id: "busy-professionals",
     label: "Busy professionals",
     title: "8–10 kilos lighter in 12 weeks.",
-    footnote: true,
     body: "Fit into your old clothes again. Look fitter, feel more confident and keep the career and lifestyle you’ve worked hard to build.",
     resultId: "animesh",
   },
@@ -32,6 +26,7 @@ export const outcomes: Outcome[] = [
     label: "Repeated weight regain",
     title: "Lose the weight. Keep it off.",
     body: "End the cycle of starting over. Enjoy your favourite foods without returning to restrictive crash diets.",
+    resultId: "thyroid-pcos",
   },
   {
     id: "metabolic-health",

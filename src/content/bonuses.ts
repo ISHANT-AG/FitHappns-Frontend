@@ -200,13 +200,6 @@ export const bonusOutro =
 export const libraryTitle = "Fitness that goes wherever life takes you.";
 export const libraryIntro =
   "Your fitness shouldn’t disappear when you travel, eat out or have a demanding week. The FitHappns Lifestyle Library supports your transformation wherever life takes you.";
-/**
- * The brief allows "₹12,000 combined value" only once the value is supportable
- * and all resources exist. Until then it must read "12 resources included with coaching."
- */
-export const libraryValueLine = "12 resources included with coaching.";
-export const libraryEligibility =
-  "Included only with eligible paid FitHappns coaching. Not part of workshop registration.";
 
 export const lifestyleLibrary = [
   { title: "Indian Nutrition Handbook", category: "Nutrition", value: "Build meals around familiar foods.", icon: 1 },

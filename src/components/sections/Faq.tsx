@@ -2,9 +2,8 @@
 
 import { AnimatePresence, motion } from "framer-motion";
 import { useId, useState } from "react";
-import { site } from "@/content/site";
 import { workshop } from "@/content/workshop";
-import { Check, Info, Plus } from "@/components/icons";
+import { Check, Plus } from "@/components/icons";
 import { EASE_OUT, Reveal } from "@/components/motion";
 
 export function Faq({ items }: { items: { q: string; a: string }[] }) {
@@ -16,25 +15,12 @@ export function Faq({ items }: { items: { q: string; a: string }[] }) {
         <Reveal className="lg:sticky lg:top-[calc(var(--header-h)+2rem)] lg:self-start max-md:text-center">
           <p className="eyebrow text-accent">Our commitment</p>
           <h2 id="faq-title" className="display mt-3 text-[2.25rem] sm:text-[3.25rem] lg:text-[3.5rem]">
-            Support that adapts <em className="serif-accent text-accent">as your life does.</em>
+            Support that adapts <em className="accent-text text-accent">as your life does.</em>
           </h2>
           <p className="mt-5 flex gap-3 text-lg leading-relaxed text-ink max-md:justify-center">
             <Check className="mt-1 size-5 shrink-0 text-accent max-md:hidden" />
             <span>{workshop.commitment}</span>
           </p>
-          <p className="mt-3 text-[0.95rem] leading-relaxed text-ink-muted">
-            This describes optional paid coaching. We don&rsquo;t promise specific weight loss, diabetes remission,
-            normal cholesterol or permanent results.
-          </p>
-          <aside
-            aria-labelledby="medical-note-title"
-            className="mt-8 rounded-[var(--radius-md)] border border-line-strong bg-surface-alt p-5 text-[0.95rem] leading-relaxed text-ink-muted"
-          >
-            <p id="medical-note-title" className="flex items-center gap-2 font-semibold text-ink max-md:justify-center">
-              <Info className="size-5 text-accent" /> Medical care
-            </p>
-            <p className="mt-2">{site.healthNote}</p>
-          </aside>
         </Reveal>
         <div>
           <h3 className="font-display text-2xl font-bold tracking-[-0.02em] text-ink max-md:text-center">Frequently asked questions</h3>

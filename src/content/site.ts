@@ -11,8 +11,6 @@ export const site = {
     "The body you’ve always wanted, the health you’ve been missing and the confidence you’ve been waiting for. Join the live FitHappns workshop with Kshitij Roy. 8 years of coaching, 600+ clients coached worldwide.",
   ogImage: "https://r2cdn.clapingo.com/fitness/heroImg.webp",
   copyrightYear: 2026,
-  healthNote:
-    "FitHappns workshops provide general fitness and nutrition education. Examples are illustrative and individual results vary. Coaching and lifestyle guidance do not replace medical diagnosis or treatment.",
   /** No contact details, privacy notice or terms exist yet (see docs). Add them here when available. */
   contact: null as null | { email?: string; phone?: string },
   legalLinks: [] as { label: string; href: string }[],

@@ -1,14 +1,13 @@
 import { workshop } from "@/content/workshop";
-import { Calendar, Chat, Check, Clock, Info, Live, Ticket } from "@/components/icons";
+import { ArrowRight, Calendar, Chat, Check, Clock, Info, Live, Ticket } from "@/components/icons";
 import { Reveal } from "@/components/motion";
 import { RegisterButton } from "@/components/registration/RegisterButton";
 import type { Schedule } from "@/lib/schedule";
 
 /**
  * Core offer "Your next chapter begins here." (Workshop Outcome-First brief, p.5)
- * plus the optional coaching preview. Date, time (IST), duration, format, fee and
- * Q&A sit beside the CTA. The workshop is never presented as including diet
- * plans, ongoing coaching or physical results; the paid invitation is disclosed.
+ * plus the coaching invitation (client change list, Dec 2026). Date, time (IST),
+ * duration, format, fee and Q&A sit beside the CTA.
  */
 export function Workshop({ schedule }: { schedule: Schedule }) {
   const scheduled = schedule.state === "scheduled";
@@ -28,7 +27,7 @@ export function Workshop({ schedule }: { schedule: Schedule }) {
           <Reveal className="max-md:text-center">
             <p className="eyebrow text-accent">The live FitHappns workshop</p>
             <h2 id="workshop-title" className="display mt-3 text-[2.25rem] text-balance sm:text-[3.5rem]">
-              Your next chapter <em className="serif-accent text-accent">begins here.</em>
+              Your next chapter <em className="accent-text text-accent">begins here.</em>
             </h2>
             <p className="mt-5 text-lg leading-relaxed text-ink sm:text-xl">{workshop.offerBody}</p>
 
@@ -41,9 +40,6 @@ export function Workshop({ schedule }: { schedule: Schedule }) {
                 </li>
               ))}
             </ul>
-            <p className="mt-5 text-[0.95rem] leading-relaxed text-ink-muted">
-              The workshop does not include an individual diet plan, ongoing coaching or any physical result.
-            </p>
           </Reveal>
 
           {/* Event facts beside the CTA */}
@@ -69,20 +65,22 @@ export function Workshop({ schedule }: { schedule: Schedule }) {
             ) : null}
             <div id="workshop-cta" className="mt-7">
               <RegisterButton location="workshop" variant="primary-on-dark" size="lg" fullWidth className="max-sm:gap-1.5 max-sm:px-3 max-sm:text-[0.9rem] max-sm:tracking-[0.03em]" />
-              <p className="mt-3 text-center text-sm leading-snug text-ink-inverse-muted">{workshop.offerNote}</p>
             </div>
           </Reveal>
         </div>
 
-        {/* Optional coaching preview, kept compact */}
-        <Reveal className="mt-10 rounded-[var(--radius-lg)] border border-dashed border-line-strong bg-surface p-6 sm:flex sm:items-start sm:gap-6 sm:p-8 max-md:block max-md:text-center">
-          <p className="eyebrow shrink-0 text-ink-subtle sm:w-44 sm:pt-1 max-md:mb-2 max-md:w-auto">Optional &amp; paid</p>
-          <div>
-            <h3 className="font-display text-2xl font-bold tracking-[-0.02em]">Personalised FitHappns coaching</h3>
-            <p className="mt-2 leading-relaxed text-ink-muted">
-              {workshop.coachingNote} {workshop.coachingDisclosure}
-            </p>
+        {/* Coaching invitation */}
+        <Reveal className="group relative mt-10 flex flex-col gap-4 overflow-hidden rounded-[var(--radius-lg)] bg-accent p-7 text-ink-inverse sm:flex-row sm:items-center sm:justify-between sm:gap-8 sm:p-9 max-md:items-center max-md:text-center">
+          <div aria-hidden="true" className="glow-orb pointer-events-none absolute -right-16 -top-20 size-64 rounded-full bg-white/15 blur-3xl" />
+          <div className="relative">
+            <h3 className="font-display text-[1.75rem] font-bold leading-tight tracking-[-0.02em] sm:text-[2.25rem]">
+              {workshop.coachingTitle}
+            </h3>
+            <p className="mt-2 text-lg leading-relaxed text-ink-inverse/90">{workshop.coachingBody}</p>
           </div>
+          <span aria-hidden="true" className="relative flex size-14 shrink-0 items-center justify-center rounded-full bg-white text-accent transition-transform duration-300 group-hover:translate-x-1">
+            <ArrowRight className="size-6" />
+          </span>
         </Reveal>
       </div>
     </section>

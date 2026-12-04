@@ -8,12 +8,6 @@ export function Footer() {
         <div className="grid gap-10 md:grid-cols-[1fr_auto] md:items-start max-md:justify-items-center max-md:text-center">
           <div>
             <Logo height={40} />
-            <p className="mt-6 max-w-xl rounded-[var(--radius-md)] border border-line-dark p-4 text-sm leading-relaxed text-ink-inverse-muted">
-              <strong className="block font-display text-base font-bold uppercase tracking-wider text-ink-inverse">
-                A note on your health
-              </strong>
-              {site.healthNote}
-            </p>
           </div>
           {site.legalLinks.length ? (
             <nav aria-label="Footer">

@@ -1,7 +1,7 @@
 import { coach } from "@/content/site";
 import { workshop } from "@/content/workshop";
 import { Calendar, Clock, Live, Ticket } from "@/components/icons";
-import { HeroEntrance, HeroImage, HeroItem } from "@/components/motion";
+import { CountUp, HeroEntrance, HeroImage, HeroItem } from "@/components/motion";
 import { RegisterButton } from "@/components/registration/RegisterButton";
 import { VideoMockup } from "@/components/sections/VideoMockup";
 import type { Schedule } from "@/lib/schedule";
@@ -25,7 +25,10 @@ export function Hero({ schedule }: { schedule: Schedule }) {
         <HeroEntrance className="relative z-10 min-w-0 max-md:text-center">
           <HeroItem>
             <p className="eyebrow flex flex-wrap items-center gap-x-3 gap-y-1 text-accent max-md:justify-center">
-              <span>Live FitHappns workshop</span>
+              <span className="flex items-center gap-2">
+                <span aria-hidden="true" className="pulse-dot block size-2 rounded-full bg-accent" />
+                Live FitHappns workshop
+              </span>
               <span aria-hidden="true" className="hidden h-3 w-px bg-line-strong sm:block" />
               <span className="text-ink-muted">With {coach.name}</span>
             </p>
@@ -33,9 +36,15 @@ export function Hero({ schedule }: { schedule: Schedule }) {
 
           {/* H1 is not opacity-animated so the main message renders immediately */}
           <h1 id="hero-title" className="display mt-5 text-[2.1rem] text-ink sm:text-[2.9rem] lg:text-[3.2rem] xl:text-[3.6rem]">
-            <span className="block">{l1}</span>
-            <span className="block">{l2}</span>
-            <em className="serif-accent mt-1 block text-accent">{l3}</em>
+            <span className="line-mask" style={{ "--i": 0 } as React.CSSProperties}>
+              <span>{l1}</span>
+            </span>
+            <span className="line-mask" style={{ "--i": 1 } as React.CSSProperties}>
+              <span>{l2}</span>
+            </span>
+            <em className="accent-text line-mask mt-1 text-accent" style={{ "--i": 2 } as React.CSSProperties}>
+              <span>{l3}</span>
+            </em>
           </h1>
 
           <HeroItem>
@@ -60,7 +69,7 @@ export function Hero({ schedule }: { schedule: Schedule }) {
                 <p className="mt-1 text-sm text-ink-muted">Founder &amp; head coach · {coach.experience} coaching</p>
               </div>
               <p className="text-right leading-none max-md:text-center">
-                <span className="block font-display text-2xl font-extrabold text-accent">{coach.clientsCoached}</span>
+                <CountUp value={coach.clientsCoached} className="block font-display text-2xl font-extrabold text-accent" />
                 <span className="whitespace-nowrap text-xs uppercase tracking-wider text-ink-subtle">clients worldwide</span>
               </p>
             </div>

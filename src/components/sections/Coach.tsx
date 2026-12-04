@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { coach } from "@/content/site";
 import { Check } from "@/components/icons";
-import { Reveal, RevealGroup, RevealItem } from "@/components/motion";
+import { CountUp, Reveal, RevealGroup, RevealItem } from "@/components/motion";
 
 type CoachPhoto = { src: string; width: number; height: number; alt: string; plate?: boolean };
 
@@ -35,7 +35,7 @@ function PhotoRow({ photos, className = "" }: { photos: CoachPhoto[]; className?
             width={p.width}
             height={p.height}
             sizes="(min-width: 1024px) 320px, 46vw"
-            className={`block h-auto w-full ${p.plate ? "mix-blend-multiply" : ""}`}
+            className={`block h-auto w-full transition-transform duration-700 ease-out hover:scale-[1.04] motion-reduce:transition-none ${p.plate ? "mix-blend-multiply" : ""}`}
           />
         </figure>
       ))}
@@ -51,7 +51,7 @@ export function Coach() {
         <Reveal className="max-w-3xl max-md:mx-auto max-md:text-center">
           <p className="eyebrow text-accent-on-dark">Your coach</p>
           <h2 id="coach-title" className="display mt-3 text-[2.25rem] text-balance sm:text-[3.5rem]">
-            Meet the coach behind <em className="serif-accent text-accent-on-dark">your transformation.</em>
+            Meet the coach behind <em className="accent-text text-accent-on-dark">your transformation.</em>
           </h2>
         </Reveal>
 
@@ -77,11 +77,11 @@ export function Coach() {
 
             <RevealGroup as="div" className="mt-6 grid grid-cols-2 border-y border-line-dark">
               <RevealItem className="py-5 pr-4">
-                <p className="font-display text-[2.4rem] sm:text-5xl font-extrabold leading-none text-accent-on-dark">{coach.experience}</p>
+                <CountUp value={coach.experience} className="block font-display text-[2.4rem] sm:text-5xl font-extrabold leading-none text-accent-on-dark" />
                 <p className="mt-2 text-sm font-semibold uppercase tracking-wider text-ink-inverse-muted">Of coaching</p>
               </RevealItem>
               <RevealItem className="border-l border-line-dark py-5 pl-6">
-                <p className="font-display text-[2.4rem] sm:text-5xl font-extrabold leading-none text-ink-inverse">{coach.clientsCoached}</p>
+                <CountUp value={coach.clientsCoached} className="block font-display text-[2.4rem] sm:text-5xl font-extrabold leading-none text-ink-inverse" />
                 <p className="mt-2 text-sm font-semibold uppercase tracking-wider text-ink-inverse-muted">
                   Clients worldwide
                 </p>

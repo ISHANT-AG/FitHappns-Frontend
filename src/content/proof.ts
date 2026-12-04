@@ -1,125 +1,117 @@
 /**
- * COACHING TRANSFORMATIONS (section 03, "Belief").
+ * COACHING TRANSFORMATIONS (section 03), shown as a one-line carousel.
  *
- * Source: the owner's "transform" deck (slides 2–5) and the developer handover
- * PDF (Dec 2026), which names Animesh, Vishal and Ratnakar as candidates and
- * allows a separate HbA1c example (Manish) only if verified.
- * Figures, roles and context lines are copied exactly from the deck.
+ * Sources: the owner's "transform" deck, the Sunday Fitness / Fit Professional
+ * workshop decks (the anonymised thyroid + PCOS case and the higher-resolution
+ * photos) and the client change list (Dec 2026). Figures are copied exactly from
+ * those decks. Order, per the change list: Ratnakar, Animesh, Manish, Vishal,
+ * then the anonymous thyroid + PCOS client last. Vishal shows one photo (no
+ * label) plus his lipid profile.
  *
- * STILL REQUIRED BEFORE LAUNCH (handover PDF p.3):
- *   - written consent from each client for name, role, employer, figures and photos;
- *   - original dated reports for every lab value (redact personal identifiers);
- *   - confirmation of concurrent medical treatment (Vishal, Manish);
- *   - Ratnakar: photos/training records that support the strength outcome;
- *   - a verified "weight maintenance" case with 6- or 12-month follow-up records.
- *     None was supplied, so that slot is intentionally left empty — do not invent one.
- * No quotes, obstacles or intervention lines are shown: none were supplied, and
- * the brief forbids invented testimonials. Add them per case once approved.
+ * STILL REQUIRED BEFORE LAUNCH: written consent from each client for name, role,
+ * employer, figures and photos, and the original dated lab reports.
  */
-export const resultsDisclaimer = "Individual results vary.";
-export const resultsContext =
-  "These results come from personalised FitHappns coaching, not from attending the workshop alone. Coaching complements, and does not replace, medical care.";
-
 export type Photo = { src: string; width: number; height: number };
+export type LabeledPhoto = Photo & { label?: string };
 
 export type Transformation = {
   id: string;
-  /** Case number shown on the card, matching the outcome card it proves. */
-  num: string;
   name: string;
   role: string;
-  /** Matching dream-outcome label (same wording as the outcome card). */
+  /** Matching dream-outcome label. */
   outcome: string;
-  /** Result in large type (brief p.3 case titles). */
+  /** Result in large type. */
   result: string;
-  /** The deck's own one-line context for the case, verbatim. */
-  headline: string;
-  /** Every metric on the deck slide, in the deck's order. */
+  /** Every headline metric from the deck slide, in the deck's order. */
   metrics: { label: string; value: string }[];
-  /** The deck's own caveat for this case, verbatim. */
-  note: string;
-  before: Photo;
-  after: Photo;
-  /** Further real photos from the client, shown in the same row after "After". */
-  extra?: (Photo & { label: string })[];
+  /** Photos shown whole, in order. A photo without a label shows no pill. */
+  photos: LabeledPhoto[];
+  /** Blood markers shown as a before → after panel beside the photo. */
+  labs?: { title: string; unit: string; rows: { label: string; before: number; after: number }[] };
 };
 
-const img = (file: string, width: number, height: number): Photo => ({
+const img = (file: string, width: number, height: number, label?: string): LabeledPhoto => ({
   src: `/images/transformations/${file}`,
   width,
   height,
+  label,
 });
 
-/** Ratnakar leads at the owner's request; the rest follow the outcome-card order (01, 03, 03). */
 export const transformations: Transformation[] = [
   {
     id: "ratnakar",
-    num: "04",
     name: "Kumar Ratnakar",
     role: "Working actor, Mumbai",
     outcome: "Strength and aesthetics",
     result: "A stronger physique",
-    headline: "Fitness sometimes means gaining weight.",
     metrics: [
       { label: "Weight", value: "68 → 72 kg" },
       { label: "Duration", value: "16 weeks" },
     ],
-    note: "Weight gain alone does not establish how much muscle was gained.",
-    before: img("ratnakar-full-before.jpg", 676, 1968),
-    after: img("ratnakar-full-after.jpg", 746, 2000),
-    extra: [{ ...img("ratnakar-progress.jpg", 960, 1280), label: "Progress" }],
+    photos: [
+      img("ratnakar-hd-before.jpg", 676, 1968, "Before"),
+      img("ratnakar-hd-after.jpg", 746, 2000, "After"),
+      img("ratnakar-hd-progress.jpg", 1200, 1600, "Progress"),
+    ],
   },
   {
     id: "animesh",
-    num: "01",
     name: "Animesh Kumar",
     role: "Software engineer, HCL",
     outcome: "Busy professionals",
     result: "8 kg in 12 weeks",
-    headline: "A plan built to survive an office schedule.",
     metrics: [
       { label: "Weight", value: "82 → 74 kg" },
       { label: "Duration", value: "12 weeks" },
     ],
-    note: "Reported individual result.",
-    before: img("animesh-before.jpg", 345, 230),
-    after: img("animesh-after.jpg", 345, 220),
-  },
-  {
-    id: "vishal",
-    num: "03",
-    name: "Vishal Sinha",
-    role: "Senior software engineer",
-    outcome: "Metabolic health",
-    result: "A better blood report",
-    headline: "Lab markers, in context.",
-    metrics: [
-      { label: "Total cholesterol", value: "255 → 175" },
-      { label: "LDL", value: "165 → 88" },
-      { label: "Triglycerides", value: "260 → 140" },
-      { label: "HDL", value: "38 → 49" },
-      { label: "Weight", value: "76 → 74 kg" },
-      { label: "Duration", value: "12 weeks" },
-    ],
-    note: "Lipids in mg/dL. Reported values; treatment and clinical factors may also contribute.",
-    before: img("vishal-before.jpg", 332, 391),
-    after: img("vishal-after.jpg", 288, 391),
+    photos: [img("animesh-hd-before.jpg", 1600, 1063, "Before"), img("animesh-hd-after.jpg", 1600, 1038, "After")],
   },
   {
     id: "manish",
-    num: "03",
     name: "Manish Kumar Tiwari",
     role: "HR head, Upstox",
     outcome: "Metabolic health",
     result: "HbA1c 9.0% → 5.1%",
-    headline: "Beyond weight: medical markers need clinical context.",
     metrics: [
       { label: "HbA1c", value: "9.0% → 5.1%" },
       { label: "Weight", value: "81 → 75 kg" },
       { label: "Duration", value: "12 weeks" },
     ],
-    note: "Client-reported values. HbA1c may be affected by medication and medical care.",
-    before: img("manish-before.jpg", 313, 278),
-    after: img("manish-after.jpg", 323, 280),
+    photos: [img("manish-hd-before.jpg", 1600, 1420, "Before"), img("manish-hd-after.jpg", 1600, 1370, "After")],
+  },
+  {
+    id: "vishal",
+    name: "Vishal Sinha",
+    role: "Senior software engineer",
+    outcome: "Metabolic health",
+    result: "A better blood report",
+    metrics: [
+      { label: "Weight", value: "76 → 74 kg" },
+      { label: "Duration", value: "12 weeks" },
+    ],
+    photos: [img("vishal-hd-after.jpg", 1180, 1600)],
+    labs: {
+      title: "Lipid profile",
+      unit: "mg/dL",
+      rows: [
+        { label: "Total cholesterol", before: 255, after: 175 },
+        { label: "LDL", before: 165, after: 88 },
+        { label: "Triglycerides", before: 260, after: 140 },
+        { label: "HDL", before: 38, after: 49 },
+      ],
+    },
+  },
+  {
+    id: "thyroid-pcos",
+    name: "Anonymous client",
+    role: "Identity protected",
+    outcome: "Thyroid and PCOS",
+    result: "TSH 8.2 → 3.1",
+    metrics: [
+      { label: "TSH (mIU/L)", value: "8.2 → 3.1" },
+      { label: "Weight", value: "76 → 71 kg" },
+      { label: "Duration", value: "12 weeks" },
+    ],
+    photos: [img("thyroid-hd-before.jpg", 884, 1600, "Before"), img("thyroid-hd-after.jpg", 720, 1600, "After")],
   },
 ];

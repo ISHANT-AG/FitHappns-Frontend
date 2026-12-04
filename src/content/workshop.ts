@@ -44,18 +44,19 @@ export const workshop = {
   promise:
     "Your transformation starts here. Join the live FitHappns workshop with Kshitij Roy: the body, health and confidence you want, without giving up your favourite foods, your career or your life.",
 
-  /** Section 04 mechanism (brief p.4). This is the coaching approach, not workshop content. */
-  mechanismTitle: "Your life doesn’t need to fit into a fitness plan.",
-  mechanismBody:
-    "Your fitness plan needs to fit into your life. Personalised nutrition, training and support that adapt to your work, family, food preferences and goals.",
-  mechanismSteps: [
-    "Assess your starting point",
-    "Personalise familiar foods",
-    "Train around your schedule",
-    "Review progress weekly",
-    "Adapt when life changes",
-    "Build skills for lasting maintenance",
-  ],
+  /** Section 04 "The Last First Day" (client change list, Dec 2026, verbatim). */
+  lastFirstDay: {
+    title: "The Last First Day",
+    subtitle: "Make this the last time you have to start over.",
+    points: [
+      { lead: "We understand", text: "the psychological, emotional and lifestyle barriers that have held you back." },
+      { lead: "We address", text: "the underlying reasons behind your struggles with diet, exercise and consistency." },
+      { lead: "We design", text: "a personalised nutrition and workout strategy around your preferences, lifestyle and goals." },
+      { lead: "We guide", text: "you through consistent execution, making necessary adjustments to achieve sustainable results." },
+    ],
+    closing:
+      "Because lasting transformation isn’t about trying harder. It’s about addressing what has stopped you from succeeding before.",
+  },
 
   /** Founder video script (brief pp.4–5). Opening line shown on the video thumbnail. */
   videoOpening:
@@ -66,7 +67,7 @@ export const workshop = {
   offerBody:
     "Join Kshitij Roy for a live FitHappns workshop focused on the four transformations you’ve seen. Bring your goals and questions. Leave with a clearer next step toward the body and health you want.",
 
-  /** Coaching commitment (brief p.6). No guarantee is published until terms are approved. */
+  /** Coaching commitment (brief p.6). */
   commitment:
     "We personalise your strategy, review your progress and adapt when circumstances change.",
 
@@ -77,11 +78,7 @@ export const workshop = {
     "Live Q&A with Kshitij",
   ],
 
-  /** Required disclosure (handover PDF, sections 06 and 07). */
-  coachingDisclosure:
-    "The session includes an introduction to optional personalised FitHappns coaching. There is no obligation to enrol.",
-  offerNote:
-    "Free educational workshop. Includes an introduction to optional paid coaching, with no obligation to enrol.",
-  coachingNote:
-    "For people who want individual guidance, FitHappns offers personalised coaching. It is separate from the workshop, it is paid, and joining is entirely optional.",
+  /** Coaching invitation (client change list, Dec 2026, verbatim). */
+  coachingTitle: "Begin your transformation with us.",
+  coachingBody: "Sign up for personalised coaching for your transformation.",
 } as const;

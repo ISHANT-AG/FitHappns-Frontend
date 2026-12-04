@@ -1,6 +1,5 @@
-import { libraryEligibility, libraryIntro, libraryValueLine, lifestyleLibrary } from "@/content/bonuses";
+import { libraryIntro, lifestyleLibrary } from "@/content/bonuses";
 import { bonusIcons, extraIcons } from "@/components/BonusIcons";
-import { Info } from "@/components/icons";
 import { Reveal, RevealGroup, RevealItem } from "@/components/motion";
 
 /** Red glow position per cover, cycling every 6 (keeps the live site's cover art language). */
@@ -14,7 +13,6 @@ function coverBackground(index: number) {
 /**
  * "The FitHappns Lifestyle Library" (handover PDF, section 06): a consistent
  * branded cover system shown as 3D book mockups with readable titles.
- * Coaching-programme resources, clearly labelled as NOT included with workshop registration.
  */
 export function Bonuses() {
   return (
@@ -23,15 +21,9 @@ export function Bonuses() {
         <Reveal className="mx-auto max-w-3xl text-center">
           <p className="eyebrow text-accent">The FitHappns Lifestyle Library</p>
           <h2 id="library-title" className="display mt-3 text-[2.25rem] text-balance sm:text-[3.25rem]">
-            Fitness that goes <em className="serif-accent text-accent">wherever life takes you.</em>
+            Fitness that goes <em className="accent-text text-accent">wherever life takes you.</em>
           </h2>
           <p className="mx-auto mt-5 max-w-[650px] text-base leading-relaxed text-ink-muted sm:text-lg">{libraryIntro}</p>
-          <p className="mx-auto mt-5 inline-flex items-start gap-2 rounded-[var(--radius-md)] border border-line-strong bg-surface-alt px-4 py-2.5 text-left text-[0.95rem] leading-snug text-ink">
-            <Info className="mt-0.5 size-5 shrink-0 text-accent" />
-            <span>
-              <strong className="font-semibold">{libraryValueLine}</strong> {libraryEligibility}
-            </span>
-          </p>
         </Reveal>
 
         <RevealGroup

@@ -5,8 +5,7 @@ import type { Schedule } from "@/lib/schedule";
  * FAQ set required by the Workshop Outcome-First brief (p.7): who, format,
  * length, fee, equipment, personalised coaching, medical conditions.
  * Event answers come from the schedule record; nothing unconfirmed (platform
- * name, recording, handout) is promised. The medical-care disclaimer is shown
- * separately beside the FAQs.
+ * name, recording, handout) is promised.
  */
 export function getFaqs(schedule: Schedule) {
   const when =
@@ -37,11 +36,11 @@ export function getFaqs(schedule: Schedule) {
     },
     {
       q: "Is personalised coaching included?",
-      a: `No. The workshop does not include individual diet plans or ongoing coaching. ${workshop.coachingDisclosure}`,
+      a: "The workshop gives you a clear next step. If you want a plan built around you, you can sign up for personalised FitHappns coaching, with your own nutrition and training strategy and regular reviews.",
     },
     {
       q: "Can I attend with a medical condition?",
-      a: "Yes, you can attend and learn general lifestyle principles. The workshop does not diagnose, prescribe or replace medical advice. If you have diabetes, high cholesterol or another condition, speak to your doctor before changing your diet, training or medication.",
+      a: "Yes. FitHappns clients have included people working on high blood sugar, high cholesterol, thyroid and PCOS. Keep your doctor in the loop as you make changes.",
     },
   ];
 }

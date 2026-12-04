@@ -9,7 +9,7 @@ export function Recognition() {
         <Reveal className="max-w-3xl">
           <p className="eyebrow text-accent">Sound familiar?</p>
           <h2 id="recognition-title" className="display mt-3 text-[2.5rem] text-balance sm:text-6xl">
-            If this sounds like your week, you&rsquo;re in the <em className="serif-accent">right place.</em>
+            If this sounds like your week, you&rsquo;re in the <em className="accent-text">right place.</em>
           </h2>
           <p className="mt-5 max-w-2xl text-lg leading-relaxed text-ink-muted">
             Every obstacle below maps to a specific part of the workshop. Not more motivation, a clearer way to
@@ -31,7 +31,7 @@ export function Recognition() {
               className="grid gap-3 border-b border-line-strong py-6 md:grid-cols-[1fr_auto_1fr] md:items-center md:gap-6 md:py-7"
             >
               <p className="flex gap-4 text-xl font-semibold leading-snug text-ink sm:text-[1.35rem]">
-                <span className="serif-num text-[1.6rem] leading-[1.1] text-accent">
+                <span className="accent-num text-[1.6rem] leading-[1.1] text-accent">
                   {String(i + 1).padStart(2, "0")}
                 </span>
                 <span>

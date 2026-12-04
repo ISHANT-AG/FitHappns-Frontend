@@ -460,7 +460,6 @@ export function RegistrationDialog() {
                   <p className="sr-only" aria-live="polite">
                     {status === "submitting" ? "Submitting your registration" : ""}
                   </p>
-                  <p className="mt-4 text-center text-sm leading-snug text-ink-muted">{workshop.offerNote}</p>
                   {schedule.state === "tba" ? (
                     <p className="mt-1 text-center text-sm leading-snug text-ink-muted">
                       The next session date will be shared with you once it is confirmed.

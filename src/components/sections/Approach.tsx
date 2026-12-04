@@ -29,7 +29,7 @@ export function Approach() {
           <Reveal className="lg:sticky lg:top-[calc(var(--header-h)+2rem)] lg:self-start">
             <p className="eyebrow text-accent">Why this can work</p>
             <h2 id="approach-title" className="display mt-3 text-[2.5rem] text-balance sm:text-6xl">
-              Built for the week you <em className="serif-accent">actually have</em>
+              Built for the week you <em className="accent-text">actually have</em>
             </h2>
             <p className="mt-5 text-lg leading-relaxed text-ink-muted">
               Most plans fail busy professionals because they were designed for someone with free time. The workshop
@@ -40,7 +40,7 @@ export function Approach() {
           <RevealGroup as="ol" className="grid gap-px overflow-hidden rounded-[var(--radius-lg)] border border-line bg-line sm:grid-cols-2">
             {principles.map((p, i) => (
               <RevealItem as="li" key={p.title} className="bg-surface p-6 sm:p-8">
-                <span className="serif-num text-6xl leading-none text-accent">
+                <span className="accent-num text-6xl leading-none text-accent">
                   {String(i + 1).padStart(2, "0")}
                 </span>
                 <h3 className="mt-4 font-display text-[1.65rem] font-bold leading-[1.05] tracking-[-0.02em] text-ink">

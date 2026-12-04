@@ -169,3 +169,47 @@ Source: `Workshop_Outcome_First_Developer_Brief.pdf` (8 pages) and the owner's `
 - Note: the deck's coach slide says 400+ clients; the brief says 600+. The page uses 600+ per the brief. Confirm.
 
 **Ratnakar update:** Kumar Ratnakar now leads the transformations section (owner request). His before/after photos were replaced with sharper versions split from the owner's new side-by-side image, and a third owner-supplied gym photo is shown labelled "Progress". Its date is unknown; confirm it before launch.
+
+## Update: client change list "Fit Happns WORKSHOP LP CHANGES" (Dec 2026)
+
+Applied line by line:
+
+1. **No cursive font anywhere.** Instrument Serif is gone. Accent words now use the headline typeface and weight, in red (`.accent-text`, `.accent-num` in `globals.css`). This covers hero line 3 and every section heading.
+2. **Outcomes heading** now reads "A better ‘You’ awaits – live at your Best!"
+3. **Disclaimers and warnings removed:**
+   - outcomes footnote and asterisk
+   - "Verified maintenance case coming soon"
+   - results "Individual results vary" (top and bottom)
+   - the coaching-approach note
+   - "The workshop does not include…"
+   - "Optional & paid" coaching block
+   - offer notes under the CTAs and in the registration dialog
+   - library eligibility notice
+   - FAQ no-promise line and "Medical care" box
+   - footer health note
+   - the coaching and medical-condition FAQ answers, rewritten positively
+4. **Coaching block** reframed as "Begin your transformation with us. Sign up for personalised coaching for your transformation."
+5. **Transformation taglines and caveats removed** (the serif headline and the note on each case).
+6. **Order:** Ratnakar, Animesh, Manish, Vishal, then the anonymous thyroid + PCOS client last.
+   - Vishal shows one photo with no label, plus a lipid-profile panel (total cholesterol, LDL, triglycerides, HDL).
+   - The anonymous client's figures come from the workshop decks: TSH 8.2 → 3.1 mIU/L, 76 → 71 kg, 12 weeks.
+7. **One-line carousel** for all transformations, with arrows, counter, dots, swipe and arrow keys. "See the real result" links move the carousel to the matching case.
+8. **Section 04** is now "The Last First Day", with the client's subtitle, four points and closing line (verbatim).
+9. **Final CTA title** is now "This is you, weeks from today!"
+10. **HD photos:**
+    - Every case uses the highest-resolution copy found across the decks. The Sunday Fitness deck had about 2× the pixels; its baked-in BEFORE/AFTER badges are cropped off.
+    - Photos are upscaled to about 1600 px on the long edge and served at quality 90 (`images.qualities` in `next.config.ts`).
+    - True HD needs the clients' original phone photos.
+11. **Animations** (all off under reduced motion):
+    - hero headline line reveal
+    - blur-up section reveals
+    - CTA light sweep
+    - count-up stats
+    - lipid bars growing in
+    - carousel focus scaling
+    - card hover lift
+    - photo hover zoom
+    - floating glows
+    - live-dot pulse
+
+**Owner's note:** removing the health and results disclaimers is the client's decision. Get legal or compliance sign-off before running paid ads on health claims. Written consent from each client, including the anonymous one, is still required.

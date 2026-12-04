@@ -24,7 +24,7 @@ export function FinalCta({ schedule }: { schedule: Schedule }) {
         <Reveal className="max-md:text-center">
           <div aria-hidden="true" className="h-1.5 w-16 bg-accent-on-dark max-md:mx-auto" />
           <h2 id="final-title" className="display mt-6 text-[2.25rem] text-balance sm:text-[3.5rem] lg:text-[4rem]">
-            Imagine where you could be <em className="serif-accent text-accent-on-dark">six months from today.</em>
+            This is you, <em className="accent-text text-accent-on-dark">weeks from today!</em>
           </h2>
           <p className="mt-6 max-w-xl text-xl leading-relaxed text-ink-inverse-muted max-md:mx-auto">
             A healthier body. More strength. Better-fitting clothes. Greater confidence. A life in which fitness no
@@ -53,7 +53,6 @@ export function FinalCta({ schedule }: { schedule: Schedule }) {
           <div id="final-cta" className="mt-7">
             <RegisterButton location="final" variant="primary-on-dark" size="lg" fullWidth className="max-sm:gap-1.5 max-sm:px-3 max-sm:text-[0.9rem] max-sm:tracking-[0.03em]" />
           </div>
-          <p className="mt-3 text-center text-sm leading-snug text-ink-inverse-muted">{workshop.offerNote}</p>
         </Reveal>
       </div>
     </section>

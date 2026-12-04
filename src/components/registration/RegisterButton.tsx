@@ -44,7 +44,7 @@ export function RegisterButton({
       whileTap={{ scale: 0.97 }}
       transition={{ type: "spring", stiffness: 500, damping: 30 }}
       aria-haspopup="dialog"
-      className={`group inline-flex cursor-pointer items-center justify-center gap-2 rounded-[var(--radius-sm)] font-display font-bold uppercase tracking-[0.06em] transition-colors duration-200 ${variants[variant]} ${sizes[size]} ${fullWidth ? "w-full" : ""} ${className}`}
+      className={`btn-shine group inline-flex cursor-pointer items-center justify-center gap-2 rounded-[var(--radius-sm)] font-display font-bold uppercase tracking-[0.06em] transition-colors duration-200 ${variants[variant]} ${sizes[size]} ${fullWidth ? "w-full" : ""} ${className}`}
     >
       <span className="text-center sm:whitespace-nowrap">{label}</span>
       <ArrowRight className="size-[1.1em] transition-transform duration-200 group-hover:translate-x-0.5" />
